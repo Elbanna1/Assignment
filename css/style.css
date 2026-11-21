@@ -1,0 +1,415 @@
+/* ==========================================================================
+   Car Online Shopping System - Main Stylesheet
+   University Front-End Web Development Project
+   Clean, simple, responsive styling using White, Gray, Black, and Blue theme.
+   ========================================================================== */
+
+:root {
+    --primary-color: #0d6efd;
+    --primary-hover: #0b5ed7;
+    --secondary-color: #6c757d;
+    --dark-color: #212529;
+    --light-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --hover-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #ffffff;
+    color: var(--dark-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* ==========================================================================
+   Navbar Styling
+   ========================================================================== */
+.navbar {
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--dark-color) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand i {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #495057 !important;
+    padding: 0.5rem 0.9rem !important;
+    transition: color 0.15s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.navbar-badge {
+    font-size: 0.72rem;
+    padding: 0.25em 0.55em;
+    vertical-align: top;
+    margin-left: 2px;
+}
+
+.user-nav-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid var(--border-color);
+    padding: 3.5rem 0;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1a1e21;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #555f68;
+    margin: 1.25rem 0 1.75rem 0;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    text-align: center;
+}
+
+.hero-image {
+    max-height: 360px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: var(--hover-shadow);
+}
+
+.hero-badge-overlay {
+    position: absolute;
+    bottom: -15px;
+    right: 20px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: var(--hover-shadow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Car Cards & Catalogs
+   ========================================================================== */
+.car-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+}
+
+.car-card-img-wrapper {
+    position: relative;
+    height: 200px;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.car-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover .car-card-img {
+    transform: scale(1.03);
+}
+
+.car-card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+}
+
+.car-card-wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.car-card-wishlist-btn:hover {
+    background-color: #f8f9fa;
+    color: #dc3545;
+}
+
+.car-card-wishlist-btn.active {
+    color: #dc3545;
+}
+
+.car-card-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.car-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--dark-color);
+}
+
+.car-card-specs {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.car-card-specs span {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.car-card-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.car-card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Car Details Page
+   ========================================================================== */
+.car-details-img-main {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.spec-box {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.spec-box-icon {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.spec-box-label {
+    font-size: 0.78rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.spec-box-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+/* ==========================================================================
+   Shopping Cart & Tables
+   ========================================================================== */
+.cart-thumbnail {
+    width: 90px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    max-width: 130px;
+}
+
+.qty-control .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-control input {
+    text-align: center;
+    font-weight: 600;
+    border-left: 0;
+    border-right: 0;
+}
+
+.order-summary-card {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+/* ==========================================================================
+   Authentication & Forms
+   ========================================================================== */
+.auth-card {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 2rem;
+    background-color: #ffffff;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.auth-header i {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.profile-avatar-large {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Toast / Notification Banner
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1080;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    background-color: #212529;
+    color: #ced4da;
+    border-top: 3px solid var(--primary-color);
+    padding: 3rem 0 1.5rem 0;
+    margin-top: 3.5rem;
+}
+
+.footer h5, .footer h6 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 1.1rem;
+}
+
+.footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #343a40;
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.section-title {
+    font-weight: 800;
+    font-size: 1.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+    color: #6c757d;
+    margin-bottom: 2rem;
+}

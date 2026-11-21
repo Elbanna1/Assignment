@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                <span>AutoVerse Motors</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="btn btn-outline-secondary btn-sm position-relative me-1" title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-wishlist-badge d-none">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-outline-primary btn-sm position-relative me-2" title="Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary nav-cart-badge d-none">0</span>
+                    </a>
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                    <div id="nav-user-actions" class="dropdown d-none">
+                        <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="nav-user-avatar" src="" alt="Avatar" class="user-nav-avatar">
+                            <span id="nav-user-name" class="fw-semibold">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html"><i class="bi bi-box-seam me-2"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger action-logout" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="bg-light py-5 border-bottom text-center">
+        <div class="container">
+            <span class="badge bg-primary px-3 py-2 text-uppercase mb-2">Academic Project</span>
+            <h1 class="display-6 fw-bold">About AutoVerse Motors</h1>
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                A university-level front-end web engineering project showcasing client-side state management, interactive catalog filtering, shopping cart mechanics, and simulated administrative controls.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <!-- Project Purpose Row -->
+            <div class="row align-items-center gy-4 mb-5">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold mb-3">Project Overview & Objectives</h3>
+                    <p class="text-muted">
+                        AutoVerse Motors is designed to meet university curriculum requirements for Front-End Web Development. The application functions entirely on the client side without reliance on back-end databases, API gateways, or server-side languages like PHP or Node.js.
+                    </p>
+                    <p class="text-muted">
+                        By leveraging the power of HTML5, CSS3, JavaScript (ES6+), Bootstrap 5, and browser storage mechanisms (LocalStorage and IndexedDB), this project illustrates how an enterprise-grade car dealership workflow can be modeled within a lightweight, beginner-friendly architecture.
+                    </p>
+                    <div class="row g-2 mt-2">
+                        <div class="col-6">
+                            <div class="border rounded p-3 bg-light">
+                                <h5 class="fw-bold text-primary mb-1">Pure Front-End</h5>
+                                <small class="text-muted">Runs straight from local files in any browser.</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-3 bg-light">
+                                <h5 class="fw-bold text-success mb-1">Zero Backend</h5>
+                                <small class="text-muted">No SQL database or server configuration needed.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" 
+                         alt="Car Showroom" class="img-fluid rounded-3 shadow"
+                         onerror="this.onerror=null; this.src=CarShopDB.getFallbackImage('Showroom', 'AutoVerse');">
+                </div>
+            </div>
+
+            <!-- Core Technologies Used -->
+            <div class="card border shadow-sm p-4 mb-5">
+                <h4 class="fw-bold mb-4 text-center">Technologies & Tools Employed</h4>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 border rounded h-100 bg-light">
+                            <i class="bi bi-filetype-html text-danger fs-1 mb-2"></i>
+                            <h6 class="fw-bold mb-1">HTML5</h6>
+                            <small class="text-muted">Semantic markup, forms, inputs, and accessible navigation.</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 border rounded h-100 bg-light">
+                            <i class="bi bi-filetype-css text-primary fs-1 mb-2"></i>
+                            <h6 class="fw-bold mb-1">CSS3 & Bootstrap 5</h6>
+                            <small class="text-muted">Responsive grid layout, modern typography, modals, and flexbox.</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 border rounded h-100 bg-light">
+                            <i class="bi bi-filetype-js text-warning fs-1 mb-2"></i>
+                            <h6 class="fw-bold mb-1">JavaScript & jQuery</h6>
+                            <small class="text-muted">Dynamic DOM rendering, event delegation, search and filter algorithms.</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="p-3 border rounded h-100 bg-light">
+                            <i class="bi bi-database text-info fs-1 mb-2"></i>
+                            <h6 class="fw-bold mb-1">LocalStorage & IndexedDB</h6>
+                            <small class="text-muted">Client-side persistence for cars, users, cart, and image file uploads.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Scope Summary -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border p-3">
+                        <h5 class="fw-bold"><i class="bi bi-shield-check text-primary me-2"></i>Authentication Model</h5>
+                        <p class="small text-muted mb-0">
+                            Simulated authentication layer storing registered accounts in LocalStorage. Guests can freely browse all cars; authentication is prompted only when initiating checkout.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border p-3">
+                        <h5 class="fw-bold"><i class="bi bi-sliders text-primary me-2"></i>Full CRUD Capabilities</h5>
+                        <p class="small text-muted mb-0">
+                            Administrators can Create, Read, Update, and Delete vehicles directly from the dashboard, with changes immediately synchronizing across the public catalog.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border p-3">
+                        <h5 class="fw-bold"><i class="bi bi-images text-primary me-2"></i>Safe Image Storage</h5>
+                        <p class="small text-muted mb-0">
+                            Car images and avatar photo uploads use HTML5 FileReader and browser IndexedDB to prevent exceeding the browser's 5MB LocalStorage limit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <p class="small text-muted">
+                        A clean, modern front-end online car shopping platform built for academic evaluation.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Customer Area</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="login.html">User Login</a></li>
+                        <li class="mb-2"><a href="register.html">User Registration</a></li>
+                        <li class="mb-2"><a href="wishlist.html">Saved Wishlist</a></li>
+                        <li class="mb-2"><a href="cart.html">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Management</h6>
+                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
+                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-muted">
+                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

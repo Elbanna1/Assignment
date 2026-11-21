@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                <span>AutoVerse Motors</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="btn btn-outline-secondary btn-sm position-relative me-1" title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-wishlist-badge d-none">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-outline-primary btn-sm position-relative me-2" title="Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary nav-cart-badge d-none">0</span>
+                    </a>
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                    <div id="nav-user-actions" class="dropdown d-none">
+                        <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="nav-user-avatar" src="" alt="Avatar" class="user-nav-avatar">
+                            <span id="nav-user-name" class="fw-semibold">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html"><i class="bi bi-box-seam me-2"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="nav-logout-btn"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="bg-light py-4 border-bottom">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-1">Order Checkout</h1>
+            <p class="text-muted small mb-0">Provide your shipping details and select payment option to finalize your purchase.</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="py-4" id="checkout-page-container">
+        <div class="container">
+            <!-- Empty Cart Alert -->
+            <div id="checkout-empty-cart" class="text-center py-5 d-none">
+                <i class="bi bi-cart-x text-muted" style="font-size: 3.5rem;"></i>
+                <h4 class="mt-3">Cannot Checkout with an Empty Cart</h4>
+                <p class="text-muted">Please add at least one automobile to your cart before proceeding.</p>
+                <a href="cars.html" class="btn btn-primary mt-2">Browse Cars</a>
+            </div>
+
+            <!-- Active Checkout Form Section -->
+            <div id="checkout-form-section" class="row g-4">
+                <!-- Shipping Details & Payment Form -->
+                <div class="col-lg-7">
+                    <div class="card border shadow-sm p-4">
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">
+                            <i class="bi bi-truck text-primary me-2"></i>Customer & Delivery Information
+                        </h5>
+
+                        <form id="checkout-form">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="checkout-name" class="form-label small fw-semibold">Full Name *</label>
+                                    <input type="text" class="form-control" id="checkout-name" required placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="checkout-email" class="form-label small fw-semibold">Email Address *</label>
+                                    <input type="email" class="form-control" id="checkout-email" required placeholder="john@example.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="checkout-phone" class="form-label small fw-semibold">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="checkout-phone" required placeholder="+1 555-0199">
+                                </div>
+                                <div class="col-12">
+                                    <label for="checkout-address" class="form-label small fw-semibold">Street Address *</label>
+                                    <input type="text" class="form-control" id="checkout-address" required placeholder="123 Main St, Apt 4B">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="checkout-city" class="form-label small fw-semibold">City *</label>
+                                    <input type="text" class="form-control" id="checkout-city" required placeholder="Metropolis">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="checkout-postal" class="form-label small fw-semibold">Postal / ZIP Code</label>
+                                    <input type="text" class="form-control" id="checkout-postal" placeholder="10001">
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold mt-4 mb-3 border-bottom pb-2">
+                                <i class="bi bi-credit-card-2-front text-primary me-2"></i>Simulated Payment Method
+                            </h5>
+
+                            <div class="mb-4">
+                                <div class="form-check p-3 border rounded mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payCod" value="Cash on Delivery" checked>
+                                    <label class="form-check-label fw-semibold" for="payCod">
+                                        Cash / Certified Bank Check on Delivery
+                                        <div class="small text-muted fw-normal">Pay upon receipt and vehicle inspection at your doorstep.</div>
+                                    </label>
+                                </div>
+                                <div class="form-check p-3 border rounded mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payTransfer" value="Simulated Bank Transfer">
+                                    <label class="form-check-label fw-semibold" for="payTransfer">
+                                        Simulated Bank Wire Transfer
+                                        <div class="small text-muted fw-normal">Direct wire transfer reference instructions will be provided.</div>
+                                    </label>
+                                </div>
+                                <div class="form-check p-3 border rounded">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payCard" value="Credit Card on Delivery">
+                                    <label class="form-check-label fw-semibold" for="payCard">
+                                        Card Terminal on Delivery
+                                        <div class="small text-muted fw-normal">Delivery agent will carry a mobile POS terminal for card swipe.</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                                <i class="bi bi-check2-circle me-1"></i> Confirm & Place Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Review Sidebar -->
+                <div class="col-lg-5">
+                    <div class="order-summary-card shadow-sm sticky-top" style="top: 90px;">
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">Order Review</h5>
+                        
+                        <div id="checkout-items-list" class="mb-3">
+                            <!-- Items list injected dynamically -->
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Items Subtotal:</span>
+                            <span class="fw-semibold" id="checkout-subtotal">$0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Dealer Prep & Doc Fee:</span>
+                            <span class="fw-semibold" id="checkout-fee">$250</span>
+                        </div>
+                        <hr class="my-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-bold">Grand Total:</span>
+                            <span class="fs-4 fw-bold text-primary" id="checkout-total">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Confirmation Success View -->
+            <div id="checkout-success-section" class="d-none">
+                <div class="card border-0 shadow text-center p-4 p-md-5 mx-auto" style="max-width: 720px;">
+                    <div class="mb-3 text-success">
+                        <i class="bi bi-check-circle-fill" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="fw-bold">Order Confirmed Successfully!</h2>
+                    <p class="text-muted">
+                        Thank you for your order! Your simulated automobile purchase has been logged in your account history and administrator dashboard.
+                    </p>
+
+                    <div class="bg-light p-3 rounded my-3 text-start border">
+                        <div class="row g-2">
+                            <div class="col-6"><strong>Order Number:</strong> <span id="success-order-id" class="text-primary fw-bold">-</span></div>
+                            <div class="col-6 text-end"><strong>Order Date:</strong> <span id="success-order-date">-</span></div>
+                            <div class="col-12"><strong>Customer:</strong> <span id="success-customer-name">-</span></div>
+                            <div class="col-12"><strong>Delivery To:</strong> <span id="success-customer-address">-</span></div>
+                            <div class="col-6"><strong>Payment:</strong> <span id="success-payment-method">-</span></div>
+                            <div class="col-6 text-end"><strong>Total Amount:</strong> <span id="success-order-total" class="fw-bold text-primary">-</span></div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <h6 class="fw-bold mb-2">Purchased Automobiles:</h6>
+                        <table class="table table-sm table-bordered bg-white mb-0">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Model</th>
+                                    <th>Quantity</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="success-items-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center mt-3">
+                        <a href="my-orders.html" class="btn btn-primary px-4 py-2">
+                            <i class="bi bi-box-seam me-1"></i> View In My Orders
+                        </a>
+                        <a href="cars.html" class="btn btn-outline-secondary px-4 py-2">
+                            <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <p class="small text-muted">
+                        A clean, modern front-end online car shopping platform built for academic evaluation. Pure client-side application.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Customer Area</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="login.html">User Login</a></li>
+                        <li class="mb-2"><a href="register.html">User Registration</a></li>
+                        <li class="mb-2"><a href="wishlist.html">Saved Wishlist</a></li>
+                        <li class="mb-2"><a href="cart.html">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Management</h6>
+                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
+                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-muted">
+                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

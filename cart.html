@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                <span>AutoVerse Motors</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <!-- Right Side Actions -->
+                <div class="d-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="btn btn-outline-secondary btn-sm position-relative me-1" title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-wishlist-badge d-none">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-primary btn-sm position-relative me-2" title="Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-cart-badge d-none">0</span>
+                    </a>
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                    <div id="nav-user-actions" class="dropdown d-none">
+                        <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="nav-user-avatar" src="" alt="Avatar" class="user-nav-avatar">
+                            <span id="nav-user-name" class="fw-semibold">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html"><i class="bi bi-box-seam me-2"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="nav-logout-btn"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="bg-light py-4 border-bottom">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-1">Shopping Cart</h1>
+            <p class="text-muted small mb-0">Review your selected vehicles, adjust quantities, and proceed to checkout.</p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="py-4" id="cart-view-container">
+        <div class="container">
+            <!-- Empty Cart State -->
+            <div id="cart-empty-state" class="text-center py-5 d-none">
+                <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
+                <h3 class="mt-3 fw-bold">Your shopping cart is currently empty</h3>
+                <p class="text-muted">You haven't added any vehicles to your cart yet.</p>
+                <a href="cars.html" class="btn btn-primary px-4 py-2 mt-2">
+                    <i class="bi bi-speedometer2 me-1"></i> Browse Cars Inventory
+                </a>
+            </div>
+
+            <!-- Populated Cart State -->
+            <div id="cart-content-state" class="row g-4 d-none">
+                <!-- Cart Items Table -->
+                <div class="col-lg-8">
+                    <div class="card border shadow-sm">
+                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0">Selected Automobiles</h5>
+                            <button class="btn btn-outline-danger btn-sm" id="btn-clear-cart">
+                                <i class="bi bi-trash me-1"></i> Clear Cart
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" style="min-width: 240px;">Automobile</th>
+                                        <th scope="col">Unit Price</th>
+                                        <th scope="col" style="width: 140px;">Quantity</th>
+                                        <th scope="col">Subtotal</th>
+                                        <th scope="col" class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-items-tbody">
+                                    <!-- Injected dynamically by cart.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <a href="cars.html" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="col-lg-4">
+                    <div class="order-summary-card shadow-sm">
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">Order Summary</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Vehicles Subtotal:</span>
+                            <span class="fw-semibold" id="cart-subtotal-display">$0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Dealer Prep & Doc Fee:</span>
+                            <span class="fw-semibold" id="cart-fee-display">$250</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Simulated Sales Tax:</span>
+                            <span class="text-success fw-semibold">Simulated (0%)</span>
+                        </div>
+                        <hr class="my-3">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fs-5 fw-bold">Estimated Total:</span>
+                            <span class="fs-4 fw-bold text-primary" id="cart-total-display">$0</span>
+                        </div>
+
+                        <button id="btn-proceed-checkout" class="btn btn-primary w-100 py-2 fs-6 fw-semibold">
+                            Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+
+                        <div class="mt-3 text-center small text-muted">
+                            <i class="bi bi-lock-fill me-1"></i> Simulated Front-End Checkout
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Guest Authentication Prompt Before Checkout -->
+    <div class="modal fade" id="authRequiredModal" tabindex="-1" aria-labelledby="authRequiredModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="authRequiredModalLabel">Authentication Required</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-person-lock text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3 fw-bold">Please Log In or Register</h5>
+                    <p class="text-muted small">
+                        Guests can freely browse and add cars to their cart. To finalize your order and generate an official simulated order receipt, please sign in to your student/customer account.
+                    </p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <a href="login.html?redirect=checkout.html" class="btn btn-primary px-4">
+                            Log In
+                        </a>
+                        <a href="register.html?redirect=checkout.html" class="btn btn-outline-primary px-4">
+                            Register
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <p class="small text-muted">
+                        A clean, modern front-end online car shopping platform built for academic evaluation. Browse top brands, manage shopping cart, and simulate checkout.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Customer Area</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="login.html">User Login</a></li>
+                        <li class="mb-2"><a href="register.html">User Registration</a></li>
+                        <li class="mb-2"><a href="wishlist.html">Saved Wishlist</a></li>
+                        <li class="mb-2"><a href="cart.html">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Management</h6>
+                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
+                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                    <div class="small text-muted mt-2">Demo: <code>admin</code> / <code>admin123</code></div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-muted">
+                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

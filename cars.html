@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Automobiles - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                <span>AutoVerse Motors</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="cars.html">Cars</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+                <!-- Right Side Actions -->
+                <div class="d-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="btn btn-outline-secondary btn-sm position-relative me-1" title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-wishlist-badge d-none">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-outline-primary btn-sm position-relative me-2" title="Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary nav-cart-badge d-none">0</span>
+                    </a>
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                    <div id="nav-user-actions" class="dropdown d-none">
+                        <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="nav-user-avatar" src="" alt="Avatar" class="user-nav-avatar">
+                            <span id="nav-user-name" class="fw-semibold">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html"><i class="bi bi-box-seam me-2"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="nav-logout-btn"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="bg-light py-4 border-bottom">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-1">Automobile Inventory</h1>
+            <p class="text-muted small mb-0">Browse and filter from our comprehensive catalog of verified automobiles.</p>
+        </div>
+    </header>
+
+    <!-- Main Content: Catalog & Filters -->
+    <main class="py-4">
+        <div class="container">
+            <!-- Filter & Search Toolbar Card -->
+            <div class="card border shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <!-- Search Box -->
+                        <div class="col-12 col-md-4">
+                            <label for="search-input" class="form-label small fw-semibold text-muted mb-1">Search Cars</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="search-input" class="form-control" placeholder="Search by name, brand, model...">
+                            </div>
+                        </div>
+
+                        <!-- Brand Filter -->
+                        <div class="col-6 col-md-3">
+                            <label for="filter-brand" class="form-label small fw-semibold text-muted mb-1">Filter Brand</label>
+                            <select id="filter-brand" class="form-select">
+                                <option value="all">All Brands</option>
+                            </select>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="col-6 col-md-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="filter-price-range" class="form-label small fw-semibold text-muted mb-0">Max Price</label>
+                                <span id="price-display" class="badge bg-primary">$100,000</span>
+                            </div>
+                            <input type="range" class="form-range" id="filter-price-range" min="10000" max="100000" step="2500" value="100000">
+                        </div>
+
+                        <!-- Reset Button -->
+                        <div class="col-12 col-md-2 text-md-end">
+                            <button class="btn btn-outline-secondary w-100" id="btn-reset-filters">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Sort by & Count Bar -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="small text-muted">
+                            Showing <strong id="cars-count" class="text-dark">0</strong> vehicles
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="sort-select" class="small fw-semibold text-muted text-nowrap">Sort By:</label>
+                            <select id="sort-select" class="form-select form-select-sm" style="width: auto;">
+                                <option value="default">Featured / Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="year-new">Year: Newest First</option>
+                                <option value="name-asc">Car Name: A to Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Cards Grid -->
+            <div class="row" id="cars-container">
+                <!-- Injected dynamically by cars.js -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <p class="small text-muted">
+                        A clean, modern front-end online car shopping platform built for academic evaluation. Browse top brands, manage shopping cart, and simulate checkout.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Customer Area</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="login.html">User Login</a></li>
+                        <li class="mb-2"><a href="register.html">User Registration</a></li>
+                        <li class="mb-2"><a href="wishlist.html">Saved Wishlist</a></li>
+                        <li class="mb-2"><a href="cart.html">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Management</h6>
+                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
+                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                    <div class="small text-muted mt-2">Demo: <code>admin</code> / <code>admin123</code></div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-muted">
+                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cars.js"></script>
+</body>
+</html>

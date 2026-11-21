@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Car Online Shopping System - Admin Dashboard Stylesheet
+   University Front-End Web Development Project
+   Clean, simple sidebar and management layout.
+   ========================================================================== */
+
+:root {
+    --admin-sidebar-width: 250px;
+    --admin-header-height: 60px;
+    --admin-primary: #0d6efd;
+    --admin-dark: #1e293b;
+    --admin-dark-hover: #334155;
+    --admin-bg: #f1f5f9;
+}
+
+body.admin-body {
+    background-color: var(--admin-bg);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Admin Layout: Sidebar & Content
+   ========================================================================== */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: var(--admin-sidebar-width);
+    background-color: var(--admin-dark);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.admin-sidebar-header {
+    height: var(--admin-header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0f172a;
+}
+
+.admin-sidebar-header a {
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-sidebar-menu {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.admin-sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.admin-sidebar-menu li a i {
+    font-size: 1.1rem;
+    width: 20px;
+}
+
+.admin-sidebar-menu li a:hover {
+    color: #ffffff;
+    background-color: var(--admin-dark-hover);
+}
+
+.admin-sidebar-menu li.active a {
+    color: #ffffff;
+    background-color: #2563eb;
+    border-left-color: #ffffff;
+}
+
+.admin-main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: #f8fafc;
+}
+
+.admin-topbar {
+    height: var(--admin-header-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.admin-page-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+/* ==========================================================================
+   Stat Cards
+   ========================================================================== */
+.stat-card {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.stat-card-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-icon-blue { background-color: #eff6ff; color: #2563eb; }
+.stat-icon-green { background-color: #f0fdf4; color: #16a34a; }
+.stat-icon-purple { background-color: #faf5ff; color: #9333ea; }
+.stat-icon-amber { background-color: #fffbeb; color: #d97706; }
+
+/* ==========================================================================
+   Admin Tables & Modals
+   ========================================================================== */
+.admin-table-card {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.admin-table-card .card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+}
+
+.admin-car-thumb {
+    width: 60px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.img-preview-box {
+    max-height: 140px;
+    max-width: 240px;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+    display: none;
+    margin-top: 0.5rem;
+    object-fit: cover;
+}
+
+/* Responsive Sidebar Toggle */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        bottom: 0;
+        width: 260px;
+    }
+    .admin-sidebar.show {
+        left: 0;
+    }
+}

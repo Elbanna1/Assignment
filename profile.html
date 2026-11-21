@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                <span>AutoVerse Motors</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                </ul>
+
+                <!-- Right Side Actions -->
+                <div class="d-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="btn btn-outline-secondary btn-sm position-relative me-1" title="My Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-wishlist-badge d-none">0</span>
+                    </a>
+                    <a href="cart.html" class="btn btn-outline-primary btn-sm position-relative me-2" title="Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary nav-cart-badge d-none">0</span>
+                    </a>
+                    <div id="nav-guest-actions" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+                        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                    </div>
+                    <div id="nav-user-actions" class="dropdown d-none">
+                        <button class="btn btn-light btn-sm dropdown-toggle d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="nav-user-avatar" src="" alt="Avatar" class="user-nav-avatar">
+                            <span id="nav-user-name" class="fw-semibold">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><a class="dropdown-item active" href="profile.html"><i class="bi bi-person me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-orders.html"><i class="bi bi-box-seam me-2"></i> My Orders</a></li>
+                            <li><a class="dropdown-item" href="wishlist.html"><i class="bi bi-heart me-2"></i> Wishlist</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger action-logout" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <header class="bg-light py-4 border-bottom">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-1">Customer Profile</h1>
+            <p class="text-muted small mb-0">Manage your account information, review past orders, and adjust settings.</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="py-5" id="profile-page-container">
+        <div class="container">
+            <div class="row g-4">
+                <!-- User Profile Card -->
+                <div class="col-lg-4">
+                    <div class="card border shadow-sm text-center p-4">
+                        <div class="mb-3">
+                            <img id="profile-avatar-img" src="" alt="Avatar" class="profile-avatar-large">
+                        </div>
+                        <h4 class="fw-bold mb-1" id="profile-name">User Full Name</h4>
+                        <p class="text-muted small mb-3" id="profile-username">@username</p>
+
+                        <div class="d-flex justify-content-around py-3 border-top border-bottom mb-4 bg-light rounded">
+                            <div>
+                                <h5 class="fw-bold mb-0 text-primary" id="profile-orders-count">0</h5>
+                                <small class="text-muted">Orders</small>
+                            </div>
+                            <div class="border-start"></div>
+                            <div>
+                                <h5 class="fw-bold mb-0 text-danger" id="profile-wishlist-count">0</h5>
+                                <small class="text-muted">Wishlist</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button id="btn-open-edit-profile" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-pencil me-1"></i> Edit Profile Info
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                                <i class="bi bi-key me-1"></i> Change Password
+                            </button>
+                            <a href="my-orders.html" class="btn btn-light btn-sm border">
+                                <i class="bi bi-box-seam me-1"></i> My Orders
+                            </a>
+                            <a href="wishlist.html" class="btn btn-light btn-sm border">
+                                <i class="bi bi-heart me-1"></i> Saved Wishlist
+                            </a>
+                            <button class="btn btn-danger btn-sm mt-2 action-logout">
+                                <i class="bi bi-box-arrow-right me-1"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Information Details -->
+                <div class="col-lg-8">
+                    <div class="card border shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0">Personal Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Email Address</div>
+                                    <div class="fw-semibold fs-6" id="profile-email">-</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Phone Number</div>
+                                    <div class="fw-semibold fs-6" id="profile-phone">-</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Gender</div>
+                                    <div class="fw-semibold fs-6" id="profile-gender">-</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Date of Birth</div>
+                                    <div class="fw-semibold fs-6" id="profile-dob">-</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Member Since</div>
+                                    <div class="fw-semibold fs-6" id="profile-registered">-</div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-muted small text-uppercase fw-semibold">Account Status</div>
+                                    <div><span class="badge bg-success px-3 py-1">Active Verified Student</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Activity Card -->
+                    <div class="card border shadow-sm mt-4">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-1">Looking for your recent car purchases?</h6>
+                                <p class="text-muted small mb-0">Track order statuses, simulated delivery, and receipt details.</p>
+                            </div>
+                            <a href="my-orders.html" class="btn btn-primary btn-sm px-3 text-nowrap">
+                                View Orders <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Edit Profile -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="form-edit-profile">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="editProfileModalLabel">Edit Profile Information</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label for="edit-firstname" class="form-label small fw-semibold">First Name</label>
+                                <input type="text" class="form-control" id="edit-firstname" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="edit-lastname" class="form-label small fw-semibold">Last Name</label>
+                                <input type="text" class="form-control" id="edit-lastname" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="edit-phone" class="form-label small fw-semibold">Phone Number</label>
+                                <input type="tel" class="form-control" id="edit-phone">
+                            </div>
+                            <div class="col-6">
+                                <label for="edit-gender" class="form-label small fw-semibold">Gender</label>
+                                <select class="form-select" id="edit-gender">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label for="edit-dob" class="form-label small fw-semibold">Date of Birth</label>
+                                <input type="date" class="form-control" id="edit-dob">
+                            </div>
+                            <div class="col-12">
+                                <label for="edit-profile-avatar-input" class="form-label small fw-semibold">Update Profile Picture</label>
+                                <input type="file" class="form-control" id="edit-profile-avatar-input" accept="image/*">
+                                <div class="mt-2 text-center">
+                                    <img id="edit-avatar-preview" src="" alt="Avatar Preview" class="profile-avatar-large" style="width: 70px; height: 70px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Change Password -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="form-change-password">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="changePasswordModalLabel">Change Password</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="change-password-alert" class="alert alert-danger py-2 small d-none"></div>
+
+                        <div class="mb-3">
+                            <label for="current-password" class="form-label small fw-semibold">Current Password *</label>
+                            <input type="password" class="form-control" id="current-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-password" class="form-label small fw-semibold">New Password *</label>
+                            <input type="password" class="form-control" id="new-password" minlength="6" required placeholder="At least 6 characters">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirm-new-password" class="form-label small fw-semibold">Confirm New Password *</label>
+                            <input type="password" class="form-control" id="confirm-new-password" minlength="6" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <p class="small text-muted">
+                        A clean, modern front-end online car shopping platform built for academic evaluation.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Customer Area</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="login.html">User Login</a></li>
+                        <li class="mb-2"><a href="register.html">User Registration</a></li>
+                        <li class="mb-2"><a href="wishlist.html">Saved Wishlist</a></li>
+                        <li class="mb-2"><a href="cart.html">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6>Management</h6>
+                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
+                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-shield-lock me-1"></i> Admin Portal
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom text-center text-muted">
+                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - AutoVerse Motors</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom & Admin Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-wrapper" id="admin-dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin-dashboard.html">
+                    <i class="bi bi-shield-check text-primary fs-4"></i>
+                    <span>Admin Control</span>
+                </a>
+            </div>
+            <ul class="admin-sidebar-menu">
+                <li class="active">
+                    <a href="#" class="admin-nav-link" data-section="overview">
+                        <i class="bi bi-grid-1x2"></i> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="admin-nav-link" data-section="cars">
+                        <i class="bi bi-car-front"></i> Manage Cars
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="admin-nav-link" data-section="orders">
+                        <i class="bi bi-bag-check"></i> Manage Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="admin-nav-link" data-section="users">
+                        <i class="bi bi-people"></i> Manage Users
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="admin-nav-link" data-section="profile">
+                        <i class="bi bi-person-gear"></i> Admin Profile
+                    </a>
+                </li>
+            </ul>
+            <div class="p-3 border-top border-secondary">
+                <a href="index.html" class="btn btn-sm btn-outline-light w-100 mb-2">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Public Site
+                </a>
+                <button id="btn-admin-logout" class="btn btn-sm btn-danger w-100">
+                    <i class="bi bi-box-arrow-right me-1"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <div class="admin-main-content">
+            <!-- Topbar Header -->
+            <header class="admin-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-light d-lg-none" id="sidebar-toggle-btn" type="button">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <h5 class="mb-0 fw-bold text-dark">Management Console</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-primary px-3 py-2">Demo Admin Mode</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-circle fs-4 text-secondary"></i>
+                        <span class="fw-semibold small d-none d-sm-inline">Administrator</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="admin-page-body">
+                <!-- ==========================================
+                     1. DASHBOARD OVERVIEW SECTION
+                     ========================================== -->
+                <section id="section-overview" class="admin-section-pane">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">System Overview</h4>
+                            <p class="text-muted small mb-0">High-level metrics of catalog inventory, orders, and registered accounts.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="btn-overview-add-car" onclick="$('.admin-nav-link[data-section=\'cars\']').trigger('click'); $('#btn-open-add-car-modal').trigger('click');">
+                            <i class="bi bi-plus-lg me-1"></i> Add Automobile
+                        </button>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="stat-card-title">Total Cars</div>
+                                    <div class="stat-card-value" id="stat-total-cars">0</div>
+                                </div>
+                                <div class="stat-card-icon stat-icon-blue">
+                                    <i class="bi bi-car-front-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="stat-card-title">Total Orders</div>
+                                    <div class="stat-card-value" id="stat-total-orders">0</div>
+                                </div>
+                                <div class="stat-card-icon stat-icon-green">
+                                    <i class="bi bi-bag-check-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="stat-card-title">Registered Users</div>
+                                    <div class="stat-card-value" id="stat-total-users">0</div>
+                                </div>
+                                <div class="stat-card-icon stat-icon-purple">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="stat-card-title">Available Cars</div>
+                                    <div class="stat-card-value" id="stat-available-cars">0</div>
+                                </div>
+                                <div class="stat-card-icon stat-icon-amber">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders Card -->
+                    <div class="card admin-table-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Recent Customer Orders</span>
+                            <a href="#" class="btn btn-outline-primary btn-sm" onclick="$('.admin-nav-link[data-section=\'orders\']').trigger('click');">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overview-recent-orders-tbody">
+                                    <!-- Injected by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     2. MANAGE CARS (CRUD) SECTION
+                     ========================================== -->
+                <section id="section-cars" class="admin-section-pane d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Manage Automobiles</h4>
+                            <p class="text-muted small mb-0">Add, edit, or delete vehicles from the shopping catalog.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-open-add-car-modal">
+                            <i class="bi bi-plus-circle me-1"></i> Add New Car
+                        </button>
+                    </div>
+
+                    <div class="card admin-table-card">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Photo</th>
+                                        <th>Car Name</th>
+                                        <th>Brand</th>
+                                        <th>Price</th>
+                                        <th>Year</th>
+                                        <th>Status</th>
+                                        <th style="min-width: 120px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-cars-tbody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     3. MANAGE ORDERS SECTION
+                     ========================================== -->
+                <section id="section-orders" class="admin-section-pane d-none">
+                    <div class="mb-4">
+                        <h4 class="fw-bold mb-1">Customer Orders</h4>
+                        <p class="text-muted small mb-0">Review all placed orders and update their fulfillment status.</p>
+                    </div>
+
+                    <div class="card admin-table-card">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Items Ordered</th>
+                                        <th>Total Price</th>
+                                        <th>Order Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-tbody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     4. MANAGE USERS SECTION
+                     ========================================== -->
+                <section id="section-users" class="admin-section-pane d-none">
+                    <div class="mb-4">
+                        <h4 class="fw-bold mb-1">Registered Users</h4>
+                        <p class="text-muted small mb-0">Review accounts created on the platform via LocalStorage.</p>
+                    </div>
+
+                    <div class="card admin-table-card">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Gender</th>
+                                        <th>Registered Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-tbody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     5. ADMIN PROFILE SECTION
+                     ========================================== -->
+                <section id="section-profile" class="admin-section-pane d-none">
+                    <div class="mb-4">
+                        <h4 class="fw-bold mb-1">Administrator Profile</h4>
+                        <p class="text-muted small mb-0">System configuration and evaluation controls.</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card p-4 border shadow-sm">
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <i class="bi bi-person-badge-fill text-primary" style="font-size: 3rem;"></i>
+                                    <div>
+                                        <h5 class="fw-bold mb-0">System Administrator</h5>
+                                        <span class="badge bg-success">Active Session</span>
+                                    </div>
+                                </div>
+                                <div class="border-top pt-3 small">
+                                    <div class="row mb-2">
+                                        <div class="col-5 text-muted">Admin Username:</div>
+                                        <div class="col-7 fw-bold">admin</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-5 text-muted">Role:</div>
+                                        <div class="col-7">Full System Controller</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-5 text-muted">Storage Layer:</div>
+                                        <div class="col-7">LocalStorage + IndexedDB</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card p-4 border shadow-sm">
+                                <h5 class="fw-bold mb-2 text-danger">Reset Assignment Data</h5>
+                                <p class="text-muted small">
+                                    Reset all cars, users, cart, wishlist, and orders back to their default university project seed data.
+                                </p>
+                                <button class="btn btn-outline-danger btn-sm" id="btn-reset-demo-data" onclick="if(confirm('Reset all demo data to default? This will restore original 8 sample cars.')) { StorageManager.resetToDefault(); showToast('Demo data successfully restored to default!', 'success'); setTimeout(() => location.reload(), 800); }">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset to Default Sample Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALS
+         ========================================== -->
+
+    <!-- Modal: Add / Edit Car -->
+    <div class="modal fade" id="carModal" tabindex="-1" aria-labelledby="carModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <form id="car-form">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="carModalLabel">Add New Automobile</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="car-id-hidden">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="car-name-input" class="form-label small fw-semibold">Car Name *</label>
+                                <input type="text" class="form-control" id="car-name-input" required placeholder="BMW 3 Series 330i">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-brand-input" class="form-label small fw-semibold">Brand *</label>
+                                <input type="text" class="form-control" id="car-brand-input" required placeholder="BMW, Mercedes, Toyota...">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-price-input" class="form-label small fw-semibold">Price ($ USD) *</label>
+                                <input type="number" class="form-control" id="car-price-input" min="0" step="100" required placeholder="45000">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-year-input" class="form-label small fw-semibold">Model Year *</label>
+                                <input type="number" class="form-control" id="car-year-input" min="1990" max="2030" required placeholder="2024">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-engine-input" class="form-label small fw-semibold">Engine</label>
+                                <input type="text" class="form-control" id="car-engine-input" placeholder="2.0L Turbo 4-Cylinder">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-trans-input" class="form-label small fw-semibold">Transmission</label>
+                                <input type="text" class="form-control" id="car-trans-input" placeholder="8-Speed Automatic">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="car-fuel-input" class="form-label small fw-semibold">Fuel Type</label>
+                                <select class="form-select" id="car-fuel-input">
+                                    <option value="Gasoline">Gasoline</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="Electric">Electric</option>
+                                    <option value="Diesel">Diesel</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="car-mileage-input" class="form-label small fw-semibold">Mileage</label>
+                                <input type="text" class="form-control" id="car-mileage-input" placeholder="10,000 km">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="car-color-input" class="form-label small fw-semibold">Color</label>
+                                <input type="text" class="form-control" id="car-color-input" placeholder="Alpine White">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-status-input" class="form-label small fw-semibold">Availability</label>
+                                <select class="form-select" id="car-status-input">
+                                    <option value="true">In Stock & Available</option>
+                                    <option value="false">Sold Out</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="car-image-input" class="form-label small fw-semibold">Car Image Upload</label>
+                                <input type="file" class="form-control" id="car-image-input" accept="image/*">
+                                <img id="car-modal-img-preview" src="" alt="Preview" class="img-preview-box">
+                            </div>
+                            <div class="col-12">
+                                <label for="car-desc-input" class="form-label small fw-semibold">Description</label>
+                                <textarea class="form-control" id="car-desc-input" rows="3" placeholder="Detailed vehicle overview..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Save Automobile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Delete Car Confirmation -->
+    <div class="modal fade" id="deleteCarConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-danger">Delete Automobile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="delete-target-car-id">
+                    <p class="mb-0">Are you sure you want to delete <strong id="delete-car-name-span"></strong> from the catalog? This action will remove it immediately from the public website.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-car-delete">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Update Order Status -->
+    <div class="modal fade" id="orderStatusModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Update Order Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="status-order-id-hidden">
+                    <p class="small text-muted mb-3">Order ID: <strong id="status-order-id-display"></strong></p>
+                    <div class="mb-3">
+                        <label for="order-status-select" class="form-label small fw-semibold">Select New Status</label>
+                        <select id="order-status-select" class="form-select">
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-save-order-status">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: View User Details -->
+    <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Customer Account Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3 small">
+                        <div class="col-6"><strong>Full Name:</strong> <div id="user-modal-name">-</div></div>
+                        <div class="col-6"><strong>Username:</strong> <div id="user-modal-username">-</div></div>
+                        <div class="col-6"><strong>Email:</strong> <div id="user-modal-email">-</div></div>
+                        <div class="col-6"><strong>Phone:</strong> <div id="user-modal-phone">-</div></div>
+                        <div class="col-6"><strong>Gender:</strong> <div id="user-modal-gender">-</div></div>
+                        <div class="col-6"><strong>Date of Birth:</strong> <div id="user-modal-dob">-</div></div>
+                        <div class="col-6"><strong>Registered On:</strong> <div id="user-modal-registered">-</div></div>
+                        <div class="col-6"><strong>Total Orders:</strong> <div id="user-modal-orders-count">0</div></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
