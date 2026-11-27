@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Car Online Shopping System - Admin Dashboard Stylesheet
+   Tasty Bites - Admin Dashboard Stylesheet
    University Front-End Web Development Project
    Clean, simple sidebar and management layout.
    ========================================================================== */
@@ -7,10 +7,10 @@
 :root {
     --admin-sidebar-width: 250px;
     --admin-header-height: 60px;
-    --admin-primary: #0d6efd;
-    --admin-dark: #1e293b;
-    --admin-dark-hover: #334155;
-    --admin-bg: #f1f5f9;
+    --admin-primary: #e8590c;
+    --admin-dark: #2b1d14;
+    --admin-dark-hover: #4a3326;
+    --admin-bg: #fff8f0;
 }
 
 body.admin-body {
@@ -45,7 +45,7 @@ body.admin-body {
     font-size: 1.15rem;
     font-weight: 700;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #0f172a;
+    background-color: #1f140d;
 }
 
 .admin-sidebar-header a {
@@ -68,7 +68,7 @@ body.admin-body {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1.25rem;
-    color: #94a3b8;
+    color: #d9c2b0;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -88,7 +88,7 @@ body.admin-body {
 
 .admin-sidebar-menu li.active a {
     color: #ffffff;
-    background-color: #2563eb;
+    background-color: var(--admin-primary);
     border-left-color: #ffffff;
 }
 
@@ -97,13 +97,13 @@ body.admin-body {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background-color: #f8fafc;
+    background-color: #fffaf5;
 }
 
 .admin-topbar {
     height: var(--admin-header-height);
     background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #f1e2d3;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -124,7 +124,7 @@ body.admin-body {
 .stat-card {
     background: #ffffff;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #f1e2d3;
     padding: 1.25rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     display: flex;
@@ -157,7 +157,7 @@ body.admin-body {
     font-size: 1.5rem;
 }
 
-.stat-icon-blue { background-color: #eff6ff; color: #2563eb; }
+.stat-icon-blue { background-color: #fff4e6; color: #e8590c; }
 .stat-icon-green { background-color: #f0fdf4; color: #16a34a; }
 .stat-icon-purple { background-color: #faf5ff; color: #9333ea; }
 .stat-icon-amber { background-color: #fffbeb; color: #d97706; }
@@ -168,24 +168,24 @@ body.admin-body {
 .admin-table-card {
     background: #ffffff;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #f1e2d3;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     overflow: hidden;
 }
 
 .admin-table-card .card-header {
     background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #f1e2d3;
     padding: 1rem 1.25rem;
     font-weight: 700;
 }
 
-.admin-car-thumb {
+.admin-food-thumb {
     width: 60px;
     height: 42px;
     object-fit: cover;
     border-radius: 4px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #f1e2d3;
 }
 
 .img-preview-box {
@@ -209,5 +209,30 @@ body.admin-body {
     }
     .admin-sidebar.show {
         left: 0;
+    }
+}
+
+/* ==========================================================================
+   Admin view embedded inside index.html (same page as the store)
+   ========================================================================== */
+body.admin-mode {
+    background-color: var(--admin-bg);
+}
+
+body.admin-mode .admin-wrapper {
+    min-height: calc(100vh - 72px);
+    flex: 1 0 auto;
+}
+
+body.admin-mode .admin-topbar {
+    position: static;
+}
+
+@media (min-width: 992px) {
+    body.admin-mode .admin-sidebar {
+        position: sticky;
+        top: 72px;
+        height: calc(100vh - 72px);
+        overflow-y: auto;
     }
 }

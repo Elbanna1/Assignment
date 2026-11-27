@@ -2,7 +2,7 @@
  * storage.js - LocalStorage Data Layer & Seed Data
  * 
  * Manages all persistent entities:
- * - Cars (with default seed of 8+ cars across BMW, Mercedes, Toyota, Hyundai, Kia, Nissan, Audi, Honda)
+ * - Foods / Menu items (default seed of 10 dishes: Burgers, Pizza, Pasta, Salads, Sushi, Chicken, Sandwiches, Grills, Desserts, Drinks)
  * - Registered Users
  * - Current User Session
  * - Shopping Cart
@@ -14,136 +14,166 @@
 const StorageManager = (function() {
     // LocalStorage Keys
     const KEYS = {
-        CARS: 'car_shop_cars',
-        USERS: 'car_shop_users',
-        CURRENT_USER: 'car_shop_current_user',
-        CART: 'car_shop_cart',
-        WISHLIST: 'car_shop_wishlist',
-        ORDERS: 'car_shop_orders',
-        ADMIN_SESSION: 'car_shop_admin_session'
+        FOODS: 'food_shop_foods',
+        USERS: 'food_shop_users',
+        CURRENT_USER: 'food_shop_current_user',
+        CART: 'food_shop_cart',
+        WISHLIST: 'food_shop_wishlist',
+        ORDERS: 'food_shop_orders',
+        ADMIN_SESSION: 'food_shop_admin_session'
     };
 
-    // 8 Sample Cars across all required brands
-    const INITIAL_CARS = [
+    // 10 Sample Menu Items across different food categories
+    const INITIAL_FOODS = [
         {
             id: 1,
-            name: 'BMW 3 Series 330i',
-            brand: 'BMW',
-            price: 45000,
-            year: 2023,
-            description: 'The BMW 3 Series Sedan delivers sharp handling, an ultra-refined interior, and cutting-edge digital connectivity. Equipped with an M Sport aesthetic and dynamic rear-wheel drive responsiveness.',
-            engine: '2.0L TwinPower Turbo 4-Cylinder',
-            transmission: '8-Speed Steptronic Automatic',
-            fuelType: 'Gasoline',
-            mileage: '12,500 km',
-            color: 'Alpine White',
+            name: 'Classic Beef Burger',
+            category: 'Burgers',
+            price: 180,
+            calories: 650,
+            description: 'A juicy grilled beef patty with melted cheddar, fresh lettuce, tomato, pickles and our signature house sauce in a toasted brioche bun.',
+            ingredients: 'Beef patty, cheddar, lettuce, tomato, pickles, brioche bun',
+            portion: 'Single (250g)',
+            dietType: 'Beef',
+            prepTime: '15 min',
+            spiceLevel: 'Mild',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 2,
-            name: 'Mercedes-Benz C-Class C300',
-            brand: 'Mercedes',
-            price: 48500,
-            year: 2023,
-            description: 'The Mercedes-Benz C300 embodies contemporary luxury with an intuitive portrait touchscreen, handcrafted leather cabin, and smooth 48-volt mild hybrid propulsion system.',
-            engine: '2.0L Inline-4 Turbo with Mild Hybrid',
-            transmission: '9G-TRONIC 9-Speed Automatic',
-            fuelType: 'Hybrid',
-            mileage: '8,200 km',
-            color: 'Obsidian Black Metallic',
+            name: 'Margherita Pizza',
+            category: 'Pizza',
+            price: 220,
+            calories: 800,
+            description: 'Stone-baked Neapolitan pizza with rich tomato sauce, fresh mozzarella and basil leaves, finished with a drizzle of olive oil.',
+            ingredients: 'Tomato sauce, mozzarella, fresh basil, olive oil',
+            portion: 'Medium (30 cm)',
+            dietType: 'Vegetarian',
+            prepTime: '20 min',
+            spiceLevel: 'Mild',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 3,
-            name: 'Audi A4 S-Line 45 TFSI',
-            brand: 'Audi',
-            price: 43200,
-            year: 2023,
-            description: 'The iconic Audi A4 S-Line features legendary quattro all-wheel drive, Audi Virtual Cockpit Plus, Matrix LED headlights, and an exceptionally quiet ride.',
-            engine: '2.0L TFSI Turbocharged 4-Cylinder',
-            transmission: '7-Speed S tronic Dual-Clutch',
-            fuelType: 'Gasoline',
-            mileage: '14,100 km',
-            color: 'Daytona Gray Pearl',
+            name: 'Creamy Chicken Alfredo',
+            category: 'Pasta',
+            price: 195,
+            calories: 720,
+            description: 'Fettuccine tossed in a velvety parmesan cream sauce with grilled chicken strips, garlic and a touch of black pepper.',
+            ingredients: 'Fettuccine, chicken breast, cream, parmesan, garlic',
+            portion: 'Regular plate',
+            dietType: 'Chicken',
+            prepTime: '18 min',
+            spiceLevel: 'Mild',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 4,
-            name: 'Toyota Camry XSE',
-            brand: 'Toyota',
-            price: 34000,
-            year: 2024,
-            description: 'Unmatched reliability meets athletic sport styling. The Camry XSE boasts a panoramic glass roof, dual exhaust with quad chrome tips, and Toyota Safety Sense 2.5+ suite.',
-            engine: '2.5L Dynamic Force 4-Cylinder',
-            transmission: 'Direct-Shift 8-Speed Electronically Controlled',
-            fuelType: 'Gasoline',
-            mileage: '4,500 km',
-            color: 'Wind Chill Pearl / Midnight Black Roof',
+            name: 'Fresh Garden Salad',
+            category: 'Salads',
+            price: 95,
+            calories: 320,
+            description: 'A crunchy mix of seasonal greens, cherry tomatoes, cucumber, olives and feta cheese with a light lemon-herb dressing.',
+            ingredients: 'Mixed greens, tomato, cucumber, olives, feta, lemon dressing',
+            portion: 'Large bowl',
+            dietType: 'Vegetarian',
+            prepTime: '8 min',
+            spiceLevel: 'None',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 5,
-            name: 'Hyundai Sonata N Line',
-            brand: 'Hyundai',
-            price: 35500,
-            year: 2024,
-            description: 'A performance midsize sedan with aggressive fastback styling, sport-bolstered seating with N badging, Bose 12-speaker audio, and high-octane 290 horsepower output.',
-            engine: '2.5L Turbocharged GDI 4-Cylinder',
-            transmission: '8-Speed Wet Dual-Clutch (N DCT)',
-            fuelType: 'Gasoline',
-            mileage: '3,200 km',
-            color: 'Curated Silver',
+            name: 'Salmon Sushi Platter',
+            category: 'Sushi',
+            price: 340,
+            calories: 540,
+            description: 'Twelve pieces of hand-rolled sushi with fresh salmon, avocado and cucumber, served with soy sauce, wasabi and pickled ginger.',
+            ingredients: 'Salmon, sushi rice, nori, avocado, cucumber',
+            portion: '12 pieces',
+            dietType: 'Seafood',
+            prepTime: '25 min',
+            spiceLevel: 'Mild',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 6,
-            name: 'Kia K5 GT',
-            brand: 'Kia',
-            price: 33800,
-            year: 2023,
-            description: 'Bold tiger-face grille with heart-beat DRL lights. The Kia K5 GT delivers athletic performance, wireless smartphone charging, and a cockpit tailored for driver enjoyment.',
-            engine: '2.5L Turbo 4-Cylinder (290 HP)',
-            transmission: '8-Speed Quick-Shift Dual Clutch',
-            fuelType: 'Gasoline',
-            mileage: '11,000 km',
-            color: 'Sapphire Blue',
+            name: 'Crispy Fried Chicken',
+            category: 'Chicken',
+            price: 165,
+            calories: 880,
+            description: 'Golden, crunchy fried chicken marinated in buttermilk and secret spices, served with fries and coleslaw.',
+            ingredients: 'Chicken pieces, buttermilk, spice mix, fries, coleslaw',
+            portion: '4 pieces',
+            dietType: 'Chicken',
+            prepTime: '20 min',
+            spiceLevel: 'Medium',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 7,
-            name: 'Nissan Altima SR AWD',
-            brand: 'Nissan',
-            price: 31200,
-            year: 2023,
-            description: 'Featuring intelligent All-Wheel Drive for confident handling in any weather, sport-tuned suspension, 19-inch aluminum-alloy wheels, and Nissan Safety Shield 360.',
-            engine: '2.5L DOHC 16-Valve 4-Cylinder',
-            transmission: 'Xtronic CVT with Paddle Shifters',
-            fuelType: 'Gasoline',
-            mileage: '16,400 km',
-            color: 'Gun Metallic',
+            name: 'Chicken Shawarma Wrap',
+            category: 'Sandwiches',
+            price: 85,
+            calories: 560,
+            description: 'Tender marinated chicken shawarma wrapped in warm saj bread with garlic toum, pickles and crispy fries.',
+            ingredients: 'Chicken shawarma, saj bread, toum, pickles, fries',
+            portion: '1 large wrap',
+            dietType: 'Chicken',
+            prepTime: '10 min',
+            spiceLevel: 'Medium',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80'
         },
         {
             id: 8,
-            name: 'Honda Accord Touring Hybrid',
-            brand: 'Honda',
-            price: 38900,
-            year: 2024,
-            description: 'Sleek European styling with exceptional fuel economy. Features Google built-in integration, heads-up display, heated and ventilated leather-trimmed front seats.',
-            engine: '2.0L 4-Cylinder Two-Motor Hybrid System',
-            transmission: 'Electronic Continuously Variable (E-CVT)',
-            fuelType: 'Hybrid',
-            mileage: '2,900 km',
-            color: 'Platinum White Pearl',
+            name: 'Mixed Grill Platter',
+            category: 'Grills',
+            price: 290,
+            calories: 950,
+            description: 'A generous platter of kofta, shish tawook and lamb chops grilled over charcoal, served with rice, salad and tahini.',
+            ingredients: 'Kofta, shish tawook, lamb chops, rice, tahini',
+            portion: 'Serves 2',
+            dietType: 'Beef',
+            prepTime: '30 min',
+            spiceLevel: 'Medium',
             isAvailable: true,
-            image: 'https://images.unsplash.com/photo-1606611013016-969c19ba27bb?auto=format&fit=crop&w=800&q=80'
+            image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+            id: 9,
+            name: 'Chocolate Lava Cake',
+            category: 'Desserts',
+            price: 90,
+            calories: 480,
+            description: 'A warm chocolate cake with a molten gooey center, served with a scoop of vanilla ice cream and fresh berries.',
+            ingredients: 'Dark chocolate, butter, eggs, vanilla ice cream, berries',
+            portion: '1 piece',
+            dietType: 'Vegetarian',
+            prepTime: '12 min',
+            spiceLevel: 'None',
+            isAvailable: true,
+            image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+            id: 10,
+            name: 'Fresh Orange Juice',
+            category: 'Drinks',
+            price: 45,
+            calories: 120,
+            description: 'Freshly squeezed oranges served chilled with no added sugar - the perfect refreshing companion to any meal.',
+            ingredients: 'Fresh oranges, ice',
+            portion: 'Large cup (500 ml)',
+            dietType: 'Vegan',
+            prepTime: '5 min',
+            spiceLevel: 'None',
+            isAvailable: true,
+            image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80'
         }
     ];
 
@@ -156,7 +186,7 @@ const StorageManager = (function() {
             username: 'user',
             email: 'user@example.com',
             password: 'user123',
-            phone: '+1 555-0199',
+            phone: '+20 100 000 0199',
             gender: 'Male',
             dob: '1998-05-15',
             profilePic: '',
@@ -171,22 +201,22 @@ const StorageManager = (function() {
             userId: 1,
             customerName: 'John Doe',
             email: 'user@example.com',
-            phone: '+1 555-0199',
-            address: '742 Evergreen Terrace, Springfield, IL 62704',
+            phone: '+20 100 000 0199',
+            address: '15 Tahrir Street, Downtown, Cairo',
             paymentMethod: 'Cash on Delivery',
             items: [
                 {
-                    carId: 4,
-                    name: 'Toyota Camry XSE',
-                    brand: 'Toyota',
-                    price: 34000,
-                    year: 2024,
-                    image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80',
-                    quantity: 1,
-                    subtotal: 34000
+                    foodId: 1,
+                    name: 'Classic Beef Burger',
+                    category: 'Burgers',
+                    price: 180,
+                    calories: 650,
+                    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+                    quantity: 2,
+                    subtotal: 360
                 }
             ],
-            totalPrice: 34000,
+            totalPrice: 390,
             orderDate: '2024-10-18 14:30',
             status: 'Delivered'
         }
@@ -194,8 +224,8 @@ const StorageManager = (function() {
 
     // Helper: Initialize data if not already present
     function initialize() {
-        if (!localStorage.getItem(KEYS.CARS)) {
-            localStorage.setItem(KEYS.CARS, JSON.stringify(INITIAL_CARS));
+        if (!localStorage.getItem(KEYS.FOODS)) {
+            localStorage.setItem(KEYS.FOODS, JSON.stringify(INITIAL_FOODS));
         }
         if (!localStorage.getItem(KEYS.USERS)) {
             localStorage.setItem(KEYS.USERS, JSON.stringify(INITIAL_USERS));
@@ -203,8 +233,8 @@ const StorageManager = (function() {
         if (!localStorage.getItem(KEYS.CART)) {
             // Seed with 2 demo items so Cart and Checkout pages have realistic content
             const defaultCart = [
-                { carId: 1, quantity: 1 },
-                { carId: 4, quantity: 1 }
+                { foodId: 1, quantity: 1 },
+                { foodId: 4, quantity: 1 }
             ];
             localStorage.setItem(KEYS.CART, JSON.stringify(defaultCart));
         }
@@ -221,69 +251,69 @@ const StorageManager = (function() {
     initialize();
 
     // -------------------------------------------------------------
-    // CARS CRUD
+    // FOODS CRUD
     // -------------------------------------------------------------
-    function getCars() {
+    function getFoods() {
         try {
-            return JSON.parse(localStorage.getItem(KEYS.CARS)) || [];
+            return JSON.parse(localStorage.getItem(KEYS.FOODS)) || [];
         } catch (e) {
-            return INITIAL_CARS;
+            return INITIAL_FOODS;
         }
     }
 
-    function getCarById(id) {
-        const cars = getCars();
-        return cars.find(car => car.id === parseInt(id, 10)) || null;
+    function getFoodById(id) {
+        const foods = getFoods();
+        return foods.find(food => food.id === parseInt(id, 10)) || null;
     }
 
-    function addCar(carData) {
-        const cars = getCars();
-        const nextId = cars.length > 0 ? Math.max(...cars.map(c => c.id)) + 1 : 1;
-        const newCar = {
+    function addFood(foodData) {
+        const foods = getFoods();
+        const nextId = foods.length > 0 ? Math.max(...foods.map(c => c.id)) + 1 : 1;
+        const newFood = {
             id: nextId,
-            name: carData.name || 'Unnamed Car',
-            brand: carData.brand || 'Other',
-            price: parseFloat(carData.price) || 0,
-            year: parseInt(carData.year, 10) || new Date().getFullYear(),
-            description: carData.description || 'No description provided.',
-            engine: carData.engine || 'Standard Engine',
-            transmission: carData.transmission || 'Automatic',
-            fuelType: carData.fuelType || 'Gasoline',
-            mileage: carData.mileage || '0 km',
-            color: carData.color || 'White',
-            isAvailable: carData.isAvailable !== undefined ? carData.isAvailable : true,
-            image: carData.image || CarShopDB.getFallbackImage(carData.name, carData.brand)
+            name: foodData.name || 'Unnamed Food',
+            category: foodData.category || 'Other',
+            price: parseFloat(foodData.price) || 0,
+            calories: parseInt(foodData.calories, 10) || 0,
+            description: foodData.description || 'No description provided.',
+            ingredients: foodData.ingredients || 'Chef special ingredients',
+            portion: foodData.portion || 'Regular',
+            dietType: foodData.dietType || 'Mixed',
+            prepTime: foodData.prepTime || '15 min',
+            spiceLevel: foodData.spiceLevel || 'Mild',
+            isAvailable: foodData.isAvailable !== undefined ? foodData.isAvailable : true,
+            image: foodData.image || FoodShopDB.getFallbackImage(foodData.name, foodData.category)
         };
-        cars.unshift(newCar); // Add to beginning of array
-        localStorage.setItem(KEYS.CARS, JSON.stringify(cars));
-        return newCar;
+        foods.unshift(newFood); // Add to beginning of array
+        localStorage.setItem(KEYS.FOODS, JSON.stringify(foods));
+        return newFood;
     }
 
-    function updateCar(id, updatedFields) {
-        const cars = getCars();
-        const index = cars.findIndex(c => c.id === parseInt(id, 10));
+    function updateFood(id, updatedFields) {
+        const foods = getFoods();
+        const index = foods.findIndex(c => c.id === parseInt(id, 10));
         if (index === -1) return false;
 
-        cars[index] = {
-            ...cars[index],
+        foods[index] = {
+            ...foods[index],
             ...updatedFields,
             id: parseInt(id, 10), // keep original ID
-            price: parseFloat(updatedFields.price !== undefined ? updatedFields.price : cars[index].price),
-            year: parseInt(updatedFields.year !== undefined ? updatedFields.year : cars[index].year, 10)
+            price: parseFloat(updatedFields.price !== undefined ? updatedFields.price : foods[index].price),
+            calories: parseInt(updatedFields.calories !== undefined ? updatedFields.calories : foods[index].calories, 10)
         };
 
-        localStorage.setItem(KEYS.CARS, JSON.stringify(cars));
-        return cars[index];
+        localStorage.setItem(KEYS.FOODS, JSON.stringify(foods));
+        return foods[index];
     }
 
-    function deleteCar(id) {
-        let cars = getCars();
-        const carToDelete = cars.find(c => c.id === parseInt(id, 10));
-        if (carToDelete && carToDelete.image) {
-            CarShopDB.deleteImage(carToDelete.image);
+    function deleteFood(id) {
+        let foods = getFoods();
+        const foodToDelete = foods.find(c => c.id === parseInt(id, 10));
+        if (foodToDelete && foodToDelete.image) {
+            FoodShopDB.deleteImage(foodToDelete.image);
         }
-        cars = cars.filter(c => c.id !== parseInt(id, 10));
-        localStorage.setItem(KEYS.CARS, JSON.stringify(cars));
+        foods = foods.filter(c => c.id !== parseInt(id, 10));
+        localStorage.setItem(KEYS.FOODS, JSON.stringify(foods));
 
         // Also clean from cart and wishlist
         removeFromCart(id);
@@ -398,47 +428,47 @@ const StorageManager = (function() {
 
     function getCartItemsWithDetails() {
         const cart = getCart();
-        const cars = getCars();
+        const foods = getFoods();
         return cart.map(item => {
-            const car = cars.find(c => c.id === item.carId);
+            const food = foods.find(c => c.id === item.foodId);
             return {
                 ...item,
-                car: car || {
-                    id: item.carId,
-                    name: 'Discontinued Car Model',
-                    brand: 'Unknown',
+                food: food || {
+                    id: item.foodId,
+                    name: 'Unavailable Menu Item',
+                    category: 'Unknown',
                     price: 0,
-                    year: '-',
-                    image: CarShopDB.getFallbackImage()
+                    calories: 0,
+                    image: FoodShopDB.getFallbackImage()
                 }
             };
         });
     }
 
-    function addToCart(carId, quantity = 1) {
+    function addToCart(foodId, quantity = 1) {
         const cart = getCart();
-        const id = parseInt(carId, 10);
-        const existing = cart.find(item => item.carId === id);
+        const id = parseInt(foodId, 10);
+        const existing = cart.find(item => item.foodId === id);
 
         if (existing) {
             existing.quantity += parseInt(quantity, 10);
         } else {
-            cart.push({ carId: id, quantity: parseInt(quantity, 10) || 1 });
+            cart.push({ foodId: id, quantity: parseInt(quantity, 10) || 1 });
         }
 
         localStorage.setItem(KEYS.CART, JSON.stringify(cart));
         return cart;
     }
 
-    function updateCartQuantity(carId, quantity) {
+    function updateCartQuantity(foodId, quantity) {
         let cart = getCart();
-        const id = parseInt(carId, 10);
+        const id = parseInt(foodId, 10);
         const qty = parseInt(quantity, 10);
 
         if (qty <= 0) {
-            cart = cart.filter(item => item.carId !== id);
+            cart = cart.filter(item => item.foodId !== id);
         } else {
-            const item = cart.find(item => item.carId === id);
+            const item = cart.find(item => item.foodId === id);
             if (item) {
                 item.quantity = qty;
             }
@@ -448,10 +478,10 @@ const StorageManager = (function() {
         return cart;
     }
 
-    function removeFromCart(carId) {
-        const id = parseInt(carId, 10);
+    function removeFromCart(foodId) {
+        const id = parseInt(foodId, 10);
         let cart = getCart();
-        cart = cart.filter(item => item.carId !== id);
+        cart = cart.filter(item => item.foodId !== id);
         localStorage.setItem(KEYS.CART, JSON.stringify(cart));
         return cart;
     }
@@ -467,7 +497,7 @@ const StorageManager = (function() {
 
     function getCartTotal() {
         const detailed = getCartItemsWithDetails();
-        return detailed.reduce((sum, item) => sum + (item.car.price * item.quantity), 0);
+        return detailed.reduce((sum, item) => sum + (item.food.price * item.quantity), 0);
     }
 
     // -------------------------------------------------------------
@@ -483,19 +513,19 @@ const StorageManager = (function() {
 
     function getWishlistItemsWithDetails() {
         const wishlist = getWishlist();
-        const cars = getCars();
+        const foods = getFoods();
         return wishlist
-            .map(id => cars.find(c => c.id === id))
-            .filter(car => car !== undefined);
+            .map(id => foods.find(c => c.id === id))
+            .filter(food => food !== undefined);
     }
 
-    function isInWishlist(carId) {
+    function isInWishlist(foodId) {
         const wishlist = getWishlist();
-        return wishlist.includes(parseInt(carId, 10));
+        return wishlist.includes(parseInt(foodId, 10));
     }
 
-    function toggleWishlist(carId) {
-        const id = parseInt(carId, 10);
+    function toggleWishlist(foodId) {
+        const id = parseInt(foodId, 10);
         let wishlist = getWishlist();
         let added = false;
 
@@ -511,8 +541,8 @@ const StorageManager = (function() {
         return { inWishlist: added, count: wishlist.length };
     }
 
-    function removeFromWishlist(carId) {
-        const id = parseInt(carId, 10);
+    function removeFromWishlist(foodId) {
+        const id = parseInt(foodId, 10);
         let wishlist = getWishlist();
         wishlist = wishlist.filter(item => item !== id);
         localStorage.setItem(KEYS.WISHLIST, JSON.stringify(wishlist));
@@ -606,12 +636,12 @@ const StorageManager = (function() {
 
     // Public API
     return {
-        // Cars
-        getCars,
-        getCarById,
-        addCar,
-        updateCar,
-        deleteCar,
+        // Foods
+        getFoods,
+        getFoodById,
+        addFood,
+        updateFood,
+        deleteFood,
 
         // Users
         getUsers,
@@ -653,7 +683,7 @@ const StorageManager = (function() {
 
         // Seed data restore utility
         resetToDefault: function() {
-            localStorage.setItem(KEYS.CARS, JSON.stringify(INITIAL_CARS));
+            localStorage.setItem(KEYS.FOODS, JSON.stringify(INITIAL_FOODS));
             localStorage.setItem(KEYS.USERS, JSON.stringify(INITIAL_USERS));
             localStorage.setItem(KEYS.ORDERS, JSON.stringify(INITIAL_ORDERS));
             localStorage.setItem(KEYS.CART, JSON.stringify([]));

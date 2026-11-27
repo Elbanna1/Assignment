@@ -48,20 +48,20 @@ $(document).ready(function() {
             return;
         }
 
-        const subtotal = cartItems.reduce((sum, item) => sum + (item.car.price * item.quantity), 0);
-        const docFee = 250;
+        const subtotal = cartItems.reduce((sum, item) => sum + (item.food.price * item.quantity), 0);
+        const docFee = DELIVERY_FEE;
         const totalAmount = subtotal + docFee;
 
         // Prepare order items
         const orderItems = cartItems.map(item => ({
-            carId: item.car.id,
-            name: item.car.name,
-            brand: item.car.brand,
-            price: item.car.price,
-            year: item.car.year,
-            image: item.car.image,
+            foodId: item.food.id,
+            name: item.food.name,
+            category: item.food.category,
+            price: item.food.price,
+            calories: item.food.calories,
+            image: item.food.image,
             quantity: item.quantity,
-            subtotal: item.car.price * item.quantity
+            subtotal: item.food.price * item.quantity
         }));
 
         const newOrder = StorageManager.createOrder({
@@ -89,14 +89,14 @@ $(document).ready(function() {
         let subtotal = 0;
 
         items.forEach(item => {
-            const lineTotal = item.car.price * item.quantity;
+            const lineTotal = item.food.price * item.quantity;
             subtotal += lineTotal;
 
             const itemHtml = `
                 <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
                     <div>
-                        <h6 class="my-0 text-truncate" style="max-width: 220px;">${item.car.name}</h6>
-                        <small class="text-muted">Qty: ${item.quantity} × ${formatCurrency(item.car.price)}</small>
+                        <h6 class="my-0 text-truncate" style="max-width: 220px;">${item.food.name}</h6>
+                        <small class="text-muted">Qty: ${item.quantity} × ${formatCurrency(item.food.price)}</small>
                     </div>
                     <span class="text-muted fw-semibold">${formatCurrency(lineTotal)}</span>
                 </div>
@@ -104,7 +104,7 @@ $(document).ready(function() {
             listContainer.append(itemHtml);
         });
 
-        const docFee = 250;
+        const docFee = DELIVERY_FEE;
         const total = subtotal + docFee;
 
         $('#checkout-subtotal').text(formatCurrency(subtotal));
@@ -128,7 +128,7 @@ $(document).ready(function() {
         order.items.forEach(item => {
             itemsTable.append(`
                 <tr>
-                    <td>${item.name} (${item.brand})</td>
+                    <td>${item.name} (${item.category})</td>
                     <td>${item.quantity}</td>
                     <td class="text-end">${formatCurrency(item.subtotal)}</td>
                 </tr>

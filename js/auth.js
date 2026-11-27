@@ -44,6 +44,14 @@ $(document).ready(function() {
                 return;
             }
 
+            // Admin can also sign in from the normal login form -> opens the dashboard on index.html
+            if (identifier === 'admin' && password === 'admin123') {
+                StorageManager.setAdminSession('admin');
+                showToast('Welcome, Administrator!', 'success');
+                setTimeout(() => { window.location.href = 'index.html#admin'; }, 800);
+                return;
+            }
+
             const user = StorageManager.findUserByUsernameOrEmail(identifier);
             if (!user || user.password !== password) {
                 alertBox.removeClass('d-none').text('Invalid username/email or password. Please try again.');
@@ -130,7 +138,7 @@ $(document).ready(function() {
             let profilePicKey = '';
             if (uploadedProfilePic) {
                 try {
-                    profilePicKey = await CarShopDB.saveImage(uploadedProfilePic);
+                    profilePicKey = await FoodShopDB.saveImage(uploadedProfilePic);
                 } catch (err) {
                     profilePicKey = '';
                 }

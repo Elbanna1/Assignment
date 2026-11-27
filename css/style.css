@@ -1,19 +1,88 @@
 /* ==========================================================================
-   Car Online Shopping System - Main Stylesheet
+   Tasty Bites - Online Food Ordering System - Main Stylesheet
    University Front-End Web Development Project
-   Clean, simple, responsive styling using White, Gray, Black, and Blue theme.
+   Clean, simple, responsive styling using a warm Orange, Cream and Dark Brown food theme.
    ========================================================================== */
 
 :root {
-    --primary-color: #0d6efd;
-    --primary-hover: #0b5ed7;
-    --secondary-color: #6c757d;
-    --dark-color: #212529;
-    --light-bg: #f8f9fa;
-    --border-color: #dee2e6;
-    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    --hover-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    --primary-color: #e8590c;
+    --primary-hover: #c2410c;
+    --secondary-color: #8a6d5a;
+    --dark-color: #2b1d14;
+    --light-bg: #fff8f0;
+    --cream-bg: #fff4e6;
+    --border-color: #f1e2d3;
+    --card-shadow: 0 2px 8px rgba(120, 60, 20, 0.08);
+    --hover-shadow: 0 6px 18px rgba(120, 60, 20, 0.16);
+
+    /* Override Bootstrap theme colors so every btn-primary / text-primary / bg-primary is orange */
+    --bs-primary: #e8590c;
+    --bs-primary-rgb: 232, 89, 12;
+    --bs-link-color: #e8590c;
+    --bs-link-color-rgb: 232, 89, 12;
+    --bs-link-hover-color: #c2410c;
+    --bs-link-hover-color-rgb: 194, 65, 12;
+    --bs-dark-rgb: 43, 29, 20;
+    --bs-body-color: #2b1d14;
 }
+
+/* Bootstrap component overrides (buttons, forms, pagination) */
+.btn-primary {
+    --bs-btn-bg: #e8590c;
+    --bs-btn-border-color: #e8590c;
+    --bs-btn-hover-bg: #c2410c;
+    --bs-btn-hover-border-color: #c2410c;
+    --bs-btn-active-bg: #9a3412;
+    --bs-btn-active-border-color: #9a3412;
+    --bs-btn-disabled-bg: #e8590c;
+    --bs-btn-disabled-border-color: #e8590c;
+    --bs-btn-focus-shadow-rgb: 232, 89, 12;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #e8590c;
+    --bs-btn-border-color: #e8590c;
+    --bs-btn-hover-bg: #e8590c;
+    --bs-btn-hover-border-color: #e8590c;
+    --bs-btn-active-bg: #c2410c;
+    --bs-btn-active-border-color: #c2410c;
+    --bs-btn-focus-shadow-rgb: 232, 89, 12;
+}
+
+.btn-dark {
+    --bs-btn-bg: #2b1d14;
+    --bs-btn-border-color: #2b1d14;
+    --bs-btn-hover-bg: #4a3326;
+    --bs-btn-hover-border-color: #4a3326;
+}
+
+.bg-light {
+    background-color: var(--light-bg) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #f4a46a;
+    box-shadow: 0 0 0 0.25rem rgba(232, 89, 12, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: #e8590c;
+    border-color: #e8590c;
+}
+
+.form-range::-webkit-slider-thumb { background-color: #e8590c; }
+.form-range::-moz-range-thumb { background-color: #e8590c; }
+
+.alert-info {
+    --bs-alert-color: #7c2d12;
+    --bs-alert-bg: #fff4e6;
+    --bs-alert-border-color: #fed7aa;
+}
+
+.page-link { color: #e8590c; }
+.active > .page-link, .page-link.active { background-color: #e8590c; border-color: #e8590c; }
+.dropdown-item:active { background-color: #e8590c; }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -81,7 +150,7 @@ main {
    Hero Section
    ========================================================================== */
 .hero-section {
-    background-color: #f8f9fa;
+    background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
     border-bottom: 1px solid var(--border-color);
     padding: 3.5rem 0;
 }
@@ -90,12 +159,12 @@ main {
     font-size: 2.5rem;
     font-weight: 800;
     line-height: 1.2;
-    color: #1a1e21;
+    color: var(--dark-color);
 }
 
 .hero-subtitle {
     font-size: 1.15rem;
-    color: #555f68;
+    color: #6b4f3f;
     margin: 1.25rem 0 1.75rem 0;
 }
 
@@ -128,9 +197,9 @@ main {
 }
 
 /* ==========================================================================
-   Car Cards & Catalogs
+   Food Cards & Catalogs
    ========================================================================== */
-.car-card {
+.food-card {
     border: 1px solid var(--border-color);
     border-radius: 8px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -141,30 +210,30 @@ main {
     flex-direction: column;
 }
 
-.car-card:hover {
+.food-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--hover-shadow);
 }
 
-.car-card-img-wrapper {
+.food-card-img-wrapper {
     position: relative;
     height: 200px;
-    background-color: #e9ecef;
+    background-color: var(--cream-bg);
     overflow: hidden;
 }
 
-.car-card-img {
+.food-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
 }
 
-.car-card:hover .car-card-img {
+.food-card:hover .food-card-img {
     transform: scale(1.03);
 }
 
-.car-card-badge {
+.food-card-badge {
     position: absolute;
     top: 10px;
     left: 10px;
@@ -175,7 +244,7 @@ main {
     border-radius: 4px;
 }
 
-.car-card-wishlist-btn {
+.food-card-wishlist-btn {
     position: absolute;
     top: 10px;
     right: 10px;
@@ -192,30 +261,30 @@ main {
     transition: all 0.2s ease;
 }
 
-.car-card-wishlist-btn:hover {
+.food-card-wishlist-btn:hover {
     background-color: #f8f9fa;
     color: #dc3545;
 }
 
-.car-card-wishlist-btn.active {
+.food-card-wishlist-btn.active {
     color: #dc3545;
 }
 
-.car-card-body {
+.food-card-body {
     padding: 1.2rem;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
-.car-card-title {
+.food-card-title {
     font-size: 1.15rem;
     font-weight: 700;
     margin-bottom: 0.4rem;
     color: var(--dark-color);
 }
 
-.car-card-specs {
+.food-card-specs {
     font-size: 0.85rem;
     color: #6c757d;
     margin-bottom: 0.75rem;
@@ -224,29 +293,29 @@ main {
     gap: 0.75rem;
 }
 
-.car-card-specs span {
+.food-card-specs span {
     display: flex;
     align-items: center;
     gap: 0.25rem;
 }
 
-.car-card-price {
+.food-card-price {
     font-size: 1.35rem;
     font-weight: 800;
     color: var(--primary-color);
     margin-bottom: 1rem;
 }
 
-.car-card-actions {
+.food-card-actions {
     margin-top: auto;
     display: flex;
     gap: 0.5rem;
 }
 
 /* ==========================================================================
-   Car Details Page
+   Food Details Page
    ========================================================================== */
-.car-details-img-main {
+.food-details-img-main {
     width: 100%;
     max-height: 440px;
     object-fit: cover;
@@ -366,8 +435,8 @@ main {
    Footer
    ========================================================================== */
 .footer {
-    background-color: #212529;
-    color: #ced4da;
+    background-color: #2b1d14;
+    color: #e7d6c8;
     border-top: 3px solid var(--primary-color);
     padding: 3rem 0 1.5rem 0;
     margin-top: 3.5rem;
@@ -380,7 +449,7 @@ main {
 }
 
 .footer a {
-    color: #adb5bd;
+    color: #d9c2b0;
     text-decoration: none;
     transition: color 0.15s ease;
 }
@@ -390,7 +459,7 @@ main {
 }
 
 .footer-bottom {
-    border-top: 1px solid #343a40;
+    border-top: 1px solid #4a3326;
     padding-top: 1.5rem;
     margin-top: 2rem;
     font-size: 0.85rem;
@@ -412,4 +481,14 @@ main {
 .section-subtitle {
     color: #6c757d;
     margin-bottom: 2rem;
+}
+
+/* Muted text inside the dark footer needs a lighter tone for readability */
+.footer .text-muted {
+    color: #bfa794 !important;
+}
+
+/* Food category badge on cards uses the brand orange instead of plain black */
+.food-card-badge.bg-dark {
+    background-color: rgba(43, 29, 20, 0.85) !important;
 }

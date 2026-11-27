@@ -2,7 +2,7 @@
  * cart.js - Shopping Cart Logic
  * 
  * Features:
- * - List cart items with image, name, brand, price, quantity controls
+ * - List cart items with image, name, category, price, quantity controls
  * - Live update subtotal and total calculations
  * - Remove item & Clear Cart
  * - Empty cart placeholder
@@ -16,31 +16,31 @@ $(document).ready(function() {
 
     // Event Delegation: Quantity Increment
     $(document).on('click', '.btn-qty-plus', function() {
-        const carId = $(this).data('car-id');
-        const input = $(`#qty-input-${carId}`);
+        const foodId = $(this).data('food-id');
+        const input = $(`#qty-input-${foodId}`);
         let currentQty = parseInt(input.val(), 10) || 1;
         currentQty++;
         input.val(currentQty);
-        StorageManager.updateCartQuantity(carId, currentQty);
+        StorageManager.updateCartQuantity(foodId, currentQty);
         updateBadgeCounts();
         renderCart();
     });
 
     // Event Delegation: Quantity Decrement
     $(document).on('click', '.btn-qty-minus', function() {
-        const carId = $(this).data('car-id');
-        const input = $(`#qty-input-${carId}`);
+        const foodId = $(this).data('food-id');
+        const input = $(`#qty-input-${foodId}`);
         let currentQty = parseInt(input.val(), 10) || 1;
         if (currentQty > 1) {
             currentQty--;
             input.val(currentQty);
-            StorageManager.updateCartQuantity(carId, currentQty);
+            StorageManager.updateCartQuantity(foodId, currentQty);
             updateBadgeCounts();
             renderCart();
         } else {
             // Confirm deletion when reducing below 1
-            if (confirm('Do you want to remove this car from your cart?')) {
-                StorageManager.removeFromCart(carId);
+            if (confirm('Do you want to remove this food from your cart?')) {
+                StorageManager.removeFromCart(foodId);
                 updateBadgeCounts();
                 renderCart();
                 showToast('Item removed from cart.', 'info');
@@ -50,10 +50,10 @@ $(document).ready(function() {
 
     // Event Delegation: Remove Item Button
     $(document).on('click', '.btn-remove-cart-item', function() {
-        const carId = $(this).data('car-id');
-        const carName = $(this).data('car-name') || 'this car';
-        if (confirm(`Remove "${carName}" from your shopping cart?`)) {
-            StorageManager.removeFromCart(carId);
+        const foodId = $(this).data('food-id');
+        const foodName = $(this).data('food-name') || 'this food';
+        if (confirm(`Remove "${foodName}" from your shopping cart?`)) {
+            StorageManager.removeFromCart(foodId);
             updateBadgeCounts();
             renderCart();
             showToast('Item removed from cart.', 'info');
@@ -108,35 +108,35 @@ $(document).ready(function() {
         let subtotal = 0;
 
         cartItems.forEach(item => {
-            const car = item.car;
-            const lineTotal = car.price * item.quantity;
+            const food = item.food;
+            const lineTotal = food.price * item.quantity;
             subtotal += lineTotal;
 
             const row = `
                 <tr>
                     <td>
                         <div class="d-flex align-items-center gap-3">
-                            <img src="${car.image}" class="cart-thumbnail" alt="${car.name}"
-                                 onerror="this.onerror=null; this.src=CarShopDB.getFallbackImage('${car.name.replace(/'/g, "\\'")}', '${car.brand}');">
+                            <img src="${food.image}" class="cart-thumbnail" alt="${food.name}"
+                                 onerror="this.onerror=null; this.src=FoodShopDB.getFallbackImage('${food.name.replace(/'/g, "\\'")}', '${food.category}');">
                             <div>
                                 <h6 class="mb-0 fw-bold">
-                                    <a href="car-details.html?id=${car.id}" class="text-dark text-decoration-none">${car.name}</a>
+                                    <a href="food-details.html?id=${food.id}" class="text-dark text-decoration-none">${food.name}</a>
                                 </h6>
-                                <small class="text-muted"><span class="badge bg-secondary">${car.brand}</span> ${car.year}</small>
+                                <small class="text-muted"><span class="badge bg-secondary">${food.category}</span> ${food.calories} kcal</small>
                             </div>
                         </div>
                     </td>
-                    <td class="align-middle fw-semibold">${formatCurrency(car.price)}</td>
+                    <td class="align-middle fw-semibold">${formatCurrency(food.price)}</td>
                     <td class="align-middle">
                         <div class="input-group qty-control">
-                            <button class="btn btn-outline-secondary btn-sm btn-qty-minus" data-car-id="${car.id}" type="button">-</button>
-                            <input type="text" class="form-control form-control-sm text-center" id="qty-input-${car.id}" value="${item.quantity}" readonly>
-                            <button class="btn btn-outline-secondary btn-sm btn-qty-plus" data-car-id="${car.id}" type="button">+</button>
+                            <button class="btn btn-outline-secondary btn-sm btn-qty-minus" data-food-id="${food.id}" type="button">-</button>
+                            <input type="text" class="form-control form-control-sm text-center" id="qty-input-${food.id}" value="${item.quantity}" readonly>
+                            <button class="btn btn-outline-secondary btn-sm btn-qty-plus" data-food-id="${food.id}" type="button">+</button>
                         </div>
                     </td>
                     <td class="align-middle fw-bold text-primary">${formatCurrency(lineTotal)}</td>
                     <td class="align-middle text-end">
-                        <button class="btn btn-outline-danger btn-sm btn-remove-cart-item" data-car-id="${car.id}" data-car-name="${car.name}" title="Remove Item">
+                        <button class="btn btn-outline-danger btn-sm btn-remove-cart-item" data-food-id="${food.id}" data-food-name="${food.name}" title="Remove Item">
                             <i class="bi bi-trash"></i>
                         </button>
                     </td>
@@ -146,7 +146,7 @@ $(document).ready(function() {
         });
 
         // Summary Calculations (Simple University Assignment Level)
-        const docFee = subtotal > 0 ? 250 : 0; // Flat documentation fee
+        const docFee = subtotal > 0 ? DELIVERY_FEE : 0; // Flat delivery fee
         const grandTotal = subtotal + docFee;
 
         $('#cart-subtotal-display').text(formatCurrency(subtotal));

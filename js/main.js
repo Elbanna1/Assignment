@@ -9,6 +9,9 @@
  * - Currency and Date formatting
  */
 
+// Flat delivery fee (EGP) added to every order
+const DELIVERY_FEE = 30;
+
 $(document).ready(function() {
     // 1. Initialize Navbar User & Badge States
     updateNavbarState();
@@ -31,16 +34,16 @@ $(document).ready(function() {
     $('#global-search-form').on('submit', function(e) {
         e.preventDefault();
         const query = $('#global-search-input').val().trim();
-        window.location.href = `cars.html?search=${encodeURIComponent(query)}`;
+        window.location.href = `menu.html?search=${encodeURIComponent(query)}`;
     });
 });
 
 /**
- * Format number into USD currency format ($45,000)
+ * Format number into Egyptian Pound format (180 EGP)
  */
 function formatCurrency(amount) {
     const num = parseFloat(amount) || 0;
-    return '$' + num.toLocaleString('en-US');
+    return num.toLocaleString('en-US') + ' EGP';
 }
 
 /**
@@ -62,11 +65,11 @@ function updateNavbarState() {
             const avatarImg = $('#nav-user-avatar');
             if (avatarImg.length) {
                 if (currentUser.profilePic) {
-                    CarShopDB.getImage(currentUser.profilePic).then(src => {
+                    FoodShopDB.getImage(currentUser.profilePic).then(src => {
                         avatarImg.attr('src', src);
                     });
                 } else {
-                    avatarImg.attr('src', CarShopDB.getFallbackAvatar(currentUser.firstName || currentUser.username));
+                    avatarImg.attr('src', FoodShopDB.getFallbackAvatar(currentUser.firstName || currentUser.username));
                 }
             }
         }
@@ -159,37 +162,37 @@ function highlightActiveNavLink() {
 }
 
 /**
- * Common HTML generator for a car card in listings
+ * Common HTML generator for a food card in listings
  */
-function createCarCardHtml(car) {
-    const inWishlist = StorageManager.isInWishlist(car.id);
+function createFoodCardHtml(food) {
+    const inWishlist = StorageManager.isInWishlist(food.id);
     const heartClass = inWishlist ? 'bi-heart-fill text-danger' : 'bi-heart';
 
     return `
         <div class="col-12 col-md-6 col-lg-3 mb-4">
-            <div class="card car-card shadow-sm h-100">
-                <div class="car-card-img-wrapper">
-                    <img src="${car.image}" class="car-card-img" alt="${car.name}" 
-                         onerror="this.onerror=null; this.src=CarShopDB.getFallbackImage('${car.name.replace(/'/g, "\\'")}', '${car.brand}');">
-                    <span class="badge bg-dark car-card-badge">${car.brand}</span>
-                    <button class="car-card-wishlist-btn ${inWishlist ? 'active' : ''}" 
-                            data-car-id="${car.id}" title="${inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}">
+            <div class="card food-card shadow-sm h-100">
+                <div class="food-card-img-wrapper">
+                    <img src="${food.image}" class="food-card-img" alt="${food.name}" 
+                         onerror="this.onerror=null; this.src=FoodShopDB.getFallbackImage('${food.name.replace(/'/g, "\\'")}', '${food.category}');">
+                    <span class="badge bg-dark food-card-badge">${food.category}</span>
+                    <button class="food-card-wishlist-btn ${inWishlist ? 'active' : ''}" 
+                            data-food-id="${food.id}" title="${inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}">
                         <i class="bi ${heartClass}"></i>
                     </button>
                 </div>
-                <div class="car-card-body">
-                    <h5 class="car-card-title text-truncate" title="${car.name}">${car.name}</h5>
-                    <div class="car-card-specs">
-                        <span><i class="bi bi-calendar3"></i> ${car.year}</span>
-                        <span><i class="bi bi-fuel-pump"></i> ${car.fuelType}</span>
-                        <span><i class="bi bi-speedometer2"></i> ${car.mileage}</span>
+                <div class="food-card-body">
+                    <h5 class="food-card-title text-truncate" title="${food.name}">${food.name}</h5>
+                    <div class="food-card-specs">
+                        <span><i class="bi bi-fire"></i> ${food.calories} kcal</span>
+                        <span><i class="bi bi-egg-fried"></i> ${food.dietType}</span>
+                        <span><i class="bi bi-clock"></i> ${food.prepTime}</span>
                     </div>
-                    <div class="car-card-price">${formatCurrency(car.price)}</div>
-                    <div class="car-card-actions">
-                        <a href="car-details.html?id=${car.id}" class="btn btn-outline-secondary btn-sm flex-fill">
+                    <div class="food-card-price">${formatCurrency(food.price)}</div>
+                    <div class="food-card-actions">
+                        <a href="food-details.html?id=${food.id}" class="btn btn-outline-secondary btn-sm flex-fill">
                             <i class="bi bi-eye"></i> Details
                         </a>
-                        <button class="btn btn-primary btn-sm flex-fill btn-add-to-cart" data-car-id="${car.id}">
+                        <button class="btn btn-primary btn-sm flex-fill btn-add-to-cart" data-food-id="${food.id}">
                             <i class="bi bi-cart-plus"></i> Add
                         </button>
                     </div>
@@ -202,27 +205,27 @@ function createCarCardHtml(car) {
 // Global delegated event listeners for "Add to Cart" and "Wishlist" from any card
 $(document).on('click', '.btn-add-to-cart', function(e) {
     e.preventDefault();
-    const carId = $(this).data('car-id');
-    const car = StorageManager.getCarById(carId);
-    if (car) {
-        StorageManager.addToCart(carId, 1);
+    const foodId = $(this).data('food-id');
+    const food = StorageManager.getFoodById(foodId);
+    if (food) {
+        StorageManager.addToCart(foodId, 1);
         updateBadgeCounts();
-        showToast(`Added <strong>${car.name}</strong> to your shopping cart!`, 'success');
+        showToast(`Added <strong>${food.name}</strong> to your shopping cart!`, 'success');
     }
 });
 
-$(document).on('click', '.car-card-wishlist-btn', function(e) {
+$(document).on('click', '.food-card-wishlist-btn', function(e) {
     e.preventDefault();
-    const carId = $(this).data('car-id');
-    const car = StorageManager.getCarById(carId);
-    const result = StorageManager.toggleWishlist(carId);
+    const foodId = $(this).data('food-id');
+    const food = StorageManager.getFoodById(foodId);
+    const result = StorageManager.toggleWishlist(foodId);
     updateBadgeCounts();
 
     const icon = $(this).find('i');
     if (result.inWishlist) {
         $(this).addClass('active');
         icon.removeClass('bi-heart').addClass('bi-heart-fill text-danger');
-        showToast(`Added <strong>${car ? car.name : 'Car'}</strong> to your wishlist.`, 'success');
+        showToast(`Added <strong>${food ? food.name : 'Food'}</strong> to your wishlist.`, 'success');
     } else {
         $(this).removeClass('active');
         icon.removeClass('bi-heart-fill text-danger').addClass('bi-heart');

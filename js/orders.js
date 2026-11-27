@@ -37,10 +37,10 @@ $(document).ready(function() {
                     <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
                         <div class="d-flex align-items-center gap-3">
                             <img src="${item.image}" class="cart-thumbnail" style="width: 60px; height: 42px;" alt="${item.name}"
-                                 onerror="this.onerror=null; this.src=CarShopDB.getFallbackImage('${item.name.replace(/'/g, "\\'")}', '${item.brand}');">
+                                 onerror="this.onerror=null; this.src=FoodShopDB.getFallbackImage('${item.name.replace(/'/g, "\\'")}', '${item.category}');">
                             <div>
                                 <h6 class="mb-0 fw-semibold">${item.name}</h6>
-                                <small class="text-muted">${item.brand} | Qty: ${item.quantity}</small>
+                                <small class="text-muted">${item.category} | Qty: ${item.quantity}</small>
                             </div>
                         </div>
                         <div class="fw-bold">${formatCurrency(item.subtotal)}</div>

@@ -1,0 +1,8 @@
+# Word temporary lock files
+~$*
+
+# OS / editor files
+Thumbs.db
+.DS_Store
+.vscode/
+.claude/

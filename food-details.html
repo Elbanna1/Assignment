@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Automobile Details - AutoVerse Motors</title>
+    <title>Dish Details - Tasty Bites</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -17,8 +17,8 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="bi bi-car-front-fill"></i>
-                <span>AutoVerse Motors</span>
+                <i class="bi bi-basket2-fill"></i>
+                <span>Tasty Bites</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -29,13 +29,16 @@
                         <a class="nav-link" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="cars.html">Cars</a>
+                        <a class="nav-link active" href="menu.html">Menu</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="about.html">About Us</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#admin"><i class="bi bi-shield-lock me-1"></i>Admin</a>
                     </li>
                 </ul>
 
@@ -72,103 +75,103 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="py-4" id="car-details-section">
+    <main class="py-4" id="food-details-section">
         <div class="container">
             <!-- Breadcrumbs -->
             <nav aria-label="breadcrumb" class="mb-4">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item"><a href="cars.html" class="text-decoration-none">Cars</a></li>
-                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-car-name">Car Details</li>
+                    <li class="breadcrumb-item"><a href="menu.html" class="text-decoration-none">Menu</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-food-name">Dish Details</li>
                 </ol>
             </nav>
 
-            <!-- Car Hero & Specs Row -->
+            <!-- Food Hero & Specs Row -->
             <div class="row gy-4 mb-5">
-                <!-- Left: Car Image Gallery -->
+                <!-- Left: Food Image Gallery -->
                 <div class="col-lg-7">
                     <div class="position-relative">
-                        <img id="car-main-image" src="" class="car-details-img-main shadow-sm" alt="Car Detail View">
+                        <img id="food-main-image" src="" class="food-details-img-main shadow-sm" alt="Dish photo">
                     </div>
                 </div>
 
                 <!-- Right: Details, Price, and Actions -->
                 <div class="col-lg-5 d-flex flex-column">
                     <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="badge bg-secondary" id="car-brand-badge">Brand</span>
-                        <span class="badge bg-dark" id="car-year-badge">Year</span>
+                        <span class="badge bg-secondary" id="food-category-badge">Category</span>
+                        <span class="badge bg-dark" id="food-calories-badge">kcal</span>
                     </div>
 
-                    <h1 class="h2 fw-bold text-dark mb-2" id="car-title">Car Model Name</h1>
-                    <div class="car-card-price fs-2 fw-bold text-primary mb-3" id="car-price">$0</div>
+                    <h1 class="h2 fw-bold text-dark mb-2" id="food-title">Dish Name</h1>
+                    <div class="food-card-price fs-2 fw-bold text-primary mb-3" id="food-price">0 EGP</div>
 
-                    <p class="text-muted mb-4" id="car-description">
-                        Loading car description...
+                    <p class="text-muted mb-4" id="food-description">
+                        Loading food description...
                     </p>
 
                     <!-- Quantity & Action Buttons -->
                     <div class="card p-3 border shadow-sm mb-4 bg-light">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <label for="car-order-qty" class="fw-semibold small text-muted">Quantity:</label>
-                            <input type="number" id="car-order-qty" class="form-control form-control-sm text-center" value="1" min="1" max="10" style="width: 80px;">
+                            <label for="food-order-qty" class="fw-semibold small text-muted">Quantity:</label>
+                            <input type="number" id="food-order-qty" class="form-control form-control-sm text-center" value="1" min="1" max="10" style="width: 80px;">
                         </div>
                         <div class="d-flex gap-2">
-                            <button id="btn-add-car-cart" class="btn btn-primary flex-fill py-2">
+                            <button id="btn-add-food-cart" class="btn btn-primary flex-fill py-2">
                                 <i class="bi bi-cart-plus me-1"></i> Add to Cart
                             </button>
-                            <button id="btn-toggle-car-wishlist" class="btn btn-outline-secondary py-2">
+                            <button id="btn-toggle-food-wishlist" class="btn btn-outline-secondary py-2">
                                 <i class="bi bi-heart me-1"></i> Wishlist
                             </button>
                         </div>
                     </div>
 
                     <div class="mt-auto pt-3 border-top small text-muted d-flex align-items-center gap-4">
-                        <span><i class="bi bi-shield-check text-success fs-5 me-1"></i> Verified Specs</span>
-                        <span><i class="bi bi-truck text-primary fs-5 me-1"></i> Nationwide Simulated Delivery</span>
+                        <span><i class="bi bi-award text-success fs-5 me-1"></i> Freshly Prepared</span>
+                        <span><i class="bi bi-truck text-primary fs-5 me-1"></i> Fast Home Delivery</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Detailed Technical Specifications -->
+            <!-- Detailed Dish Information -->
             <div class="card border shadow-sm mb-5">
                 <div class="card-header bg-white py-3">
-                    <h5 class="fw-bold mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Technical Specifications</h5>
+                    <h5 class="fw-bold mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Dish Information</h5>
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-6 col-md-4 col-lg-2">
                             <div class="spec-box">
-                                <div class="spec-box-icon"><i class="bi bi-cpu"></i></div>
-                                <div class="spec-box-label">Engine</div>
-                                <div class="spec-box-value" id="spec-engine">-</div>
+                                <div class="spec-box-icon"><i class="bi bi-basket"></i></div>
+                                <div class="spec-box-label">Ingredients</div>
+                                <div class="spec-box-value" id="spec-ingredients">-</div>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
                             <div class="spec-box">
-                                <div class="spec-box-icon"><i class="bi bi-gear-wide-connected"></i></div>
-                                <div class="spec-box-label">Transmission</div>
-                                <div class="spec-box-value" id="spec-transmission">-</div>
+                                <div class="spec-box-icon"><i class="bi bi-cup-hot"></i></div>
+                                <div class="spec-box-label">Portion Size</div>
+                                <div class="spec-box-value" id="spec-portion">-</div>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
                             <div class="spec-box">
-                                <div class="spec-box-icon"><i class="bi bi-fuel-pump"></i></div>
-                                <div class="spec-box-label">Fuel Type</div>
-                                <div class="spec-box-value" id="spec-fuel">-</div>
+                                <div class="spec-box-icon"><i class="bi bi-egg-fried"></i></div>
+                                <div class="spec-box-label">Diet Type</div>
+                                <div class="spec-box-value" id="spec-diet">-</div>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
                             <div class="spec-box">
-                                <div class="spec-box-icon"><i class="bi bi-speedometer2"></i></div>
-                                <div class="spec-box-label">Mileage</div>
-                                <div class="spec-box-value" id="spec-mileage">-</div>
+                                <div class="spec-box-icon"><i class="bi bi-clock"></i></div>
+                                <div class="spec-box-label">Prep Time</div>
+                                <div class="spec-box-value" id="spec-prepTime">-</div>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
                             <div class="spec-box">
-                                <div class="spec-box-icon"><i class="bi bi-palette"></i></div>
-                                <div class="spec-box-label">Exterior Color</div>
-                                <div class="spec-box-value" id="spec-color">-</div>
+                                <div class="spec-box-icon"><i class="bi bi-thermometer-sun"></i></div>
+                                <div class="spec-box-label">Spice Level</div>
+                                <div class="spec-box-value" id="spec-spice">-</div>
                             </div>
                         </div>
                         <div class="col-6 col-md-4 col-lg-2">
@@ -182,10 +185,10 @@
                 </div>
             </div>
 
-            <!-- Similar Cars Section -->
-            <div id="similar-cars-section">
-                <h4 class="fw-bold mb-4">Recommended Similar Vehicles</h4>
-                <div class="row" id="similar-cars-container">
+            <!-- Similar Dishes Section -->
+            <div id="similar-foods-section">
+                <h4 class="fw-bold mb-4">You May Also Like</h4>
+                <div class="row" id="similar-foods-container">
                     <!-- Populated dynamically -->
                 </div>
             </div>
@@ -197,16 +200,16 @@
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
-                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <h5><i class="bi bi-basket2-fill text-primary me-2"></i>Tasty Bites</h5>
                     <p class="small text-muted">
-                        A clean, modern front-end online car shopping platform built for academic evaluation. Browse top brands, manage shopping cart, and simulate checkout.
+                        A clean, modern front-end online food shopping platform built for academic evaluation. Browse top categories, manage shopping cart, and simulate checkout.
                     </p>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h6>Quick Links</h6>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a href="index.html">Home</a></li>
-                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="menu.html">Browse Menu</a></li>
                         <li class="mb-2"><a href="about.html">About Us</a></li>
                         <li class="mb-2"><a href="contact.html">Contact Us</a></li>
                     </ul>
@@ -222,15 +225,15 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h6>Management</h6>
-                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
-                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                    <p class="small text-muted mb-2">Simulated administrator portal for menu CRUD and order tracking:</p>
+                    <a href="index.html#admin" class="btn btn-outline-light btn-sm mb-2">
                         <i class="bi bi-shield-lock me-1"></i> Admin Portal
                     </a>
                     <div class="small text-muted mt-2">Demo: <code>admin</code> / <code>admin123</code></div>
                 </div>
             </div>
             <div class="footer-bottom text-center text-muted">
-                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+                <p class="mb-0">&copy; 2026 Tasty Bites - Front-End Web Development Assignment.</p>
             </div>
         </div>
     </footer>
@@ -241,6 +244,6 @@
     <script src="js/db.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/car-details.js"></script>
+    <script src="js/food-details.js"></script>
 </body>
 </html>

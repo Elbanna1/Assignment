@@ -41,11 +41,11 @@ $(document).ready(function() {
         $('#edit-dob').val(user.dob || '');
 
         if (user.profilePic) {
-            CarShopDB.getImage(user.profilePic).then(src => {
+            FoodShopDB.getImage(user.profilePic).then(src => {
                 $('#edit-avatar-preview').attr('src', src);
             });
         } else {
-            $('#edit-avatar-preview').attr('src', CarShopDB.getFallbackAvatar(user.firstName || user.username));
+            $('#edit-avatar-preview').attr('src', FoodShopDB.getFallbackAvatar(user.firstName || user.username));
         }
 
         editProfilePicData = '';
@@ -60,7 +60,7 @@ $(document).ready(function() {
 
         if (editProfilePicData) {
             try {
-                newPicKey = await CarShopDB.saveImage(editProfilePicData);
+                newPicKey = await FoodShopDB.saveImage(editProfilePicData);
             } catch (err) {
                 console.error('Image save error:', err);
             }
@@ -139,11 +139,11 @@ $(document).ready(function() {
         // Avatar
         const avatarEl = $('#profile-avatar-img');
         if (user.profilePic) {
-            CarShopDB.getImage(user.profilePic).then(src => {
+            FoodShopDB.getImage(user.profilePic).then(src => {
                 avatarEl.attr('src', src);
             });
         } else {
-            avatarEl.attr('src', CarShopDB.getFallbackAvatar(fullName));
+            avatarEl.attr('src', FoodShopDB.getFallbackAvatar(fullName));
         }
 
         // Stats

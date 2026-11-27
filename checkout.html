@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - AutoVerse Motors</title>
+    <title>Checkout - Tasty Bites</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -17,8 +17,8 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <i class="bi bi-car-front-fill"></i>
-                <span>AutoVerse Motors</span>
+                <i class="bi bi-basket2-fill"></i>
+                <span>Tasty Bites</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -26,9 +26,12 @@
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cars.html">Cars</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#admin"><i class="bi bi-shield-lock me-1"></i>Admin</a>
+                    </li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
@@ -77,8 +80,8 @@
             <div id="checkout-empty-cart" class="text-center py-5 d-none">
                 <i class="bi bi-cart-x text-muted" style="font-size: 3.5rem;"></i>
                 <h4 class="mt-3">Cannot Checkout with an Empty Cart</h4>
-                <p class="text-muted">Please add at least one automobile to your cart before proceeding.</p>
-                <a href="cars.html" class="btn btn-primary mt-2">Browse Cars</a>
+                <p class="text-muted">Please add at least one dish to your cart before proceeding.</p>
+                <a href="menu.html" class="btn btn-primary mt-2">Browse Menu</a>
             </div>
 
             <!-- Active Checkout Form Section -->
@@ -106,11 +109,11 @@
                                 </div>
                                 <div class="col-12">
                                     <label for="checkout-address" class="form-label small fw-semibold">Street Address *</label>
-                                    <input type="text" class="form-control" id="checkout-address" required placeholder="123 Main St, Apt 4B">
+                                    <input type="text" class="form-control" id="checkout-address" required placeholder="15 Tahrir Street, Apt 4">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="checkout-city" class="form-label small fw-semibold">City *</label>
-                                    <input type="text" class="form-control" id="checkout-city" required placeholder="Metropolis">
+                                    <input type="text" class="form-control" id="checkout-city" required placeholder="Cairo">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="checkout-postal" class="form-label small fw-semibold">Postal / ZIP Code</label>
@@ -127,7 +130,7 @@
                                     <input class="form-check-input" type="radio" name="paymentMethod" id="payCod" value="Cash on Delivery" checked>
                                     <label class="form-check-label fw-semibold" for="payCod">
                                         Cash / Certified Bank Check on Delivery
-                                        <div class="small text-muted fw-normal">Pay upon receipt and vehicle inspection at your doorstep.</div>
+                                        <div class="small text-muted fw-normal">Pay in cash when your food arrives at your door.</div>
                                     </label>
                                 </div>
                                 <div class="form-check p-3 border rounded mb-2">
@@ -164,16 +167,16 @@
 
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Items Subtotal:</span>
-                            <span class="fw-semibold" id="checkout-subtotal">$0</span>
+                            <span class="fw-semibold" id="checkout-subtotal">0 EGP</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Dealer Prep & Doc Fee:</span>
-                            <span class="fw-semibold" id="checkout-fee">$250</span>
+                            <span class="text-muted">Delivery Fee:</span>
+                            <span class="fw-semibold" id="checkout-fee">30 EGP</span>
                         </div>
                         <hr class="my-3">
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="fs-5 fw-bold">Grand Total:</span>
-                            <span class="fs-4 fw-bold text-primary" id="checkout-total">$0</span>
+                            <span class="fs-4 fw-bold text-primary" id="checkout-total">0 EGP</span>
                         </div>
                     </div>
                 </div>
@@ -187,7 +190,7 @@
                     </div>
                     <h2 class="fw-bold">Order Confirmed Successfully!</h2>
                     <p class="text-muted">
-                        Thank you for your order! Your simulated automobile purchase has been logged in your account history and administrator dashboard.
+                        Thank you for your order! Your food order has been placed and logged in your account history and administrator dashboard.
                     </p>
 
                     <div class="bg-light p-3 rounded my-3 text-start border">
@@ -202,11 +205,11 @@
 
                         <hr class="my-3">
 
-                        <h6 class="fw-bold mb-2">Purchased Automobiles:</h6>
+                        <h6 class="fw-bold mb-2">Ordered Items:</h6>
                         <table class="table table-sm table-bordered bg-white mb-0">
                             <thead>
                                 <tr class="table-light">
-                                    <th>Model</th>
+                                    <th>Dish</th>
                                     <th>Quantity</th>
                                     <th class="text-end">Total</th>
                                 </tr>
@@ -219,7 +222,7 @@
                         <a href="my-orders.html" class="btn btn-primary px-4 py-2">
                             <i class="bi bi-box-seam me-1"></i> View In My Orders
                         </a>
-                        <a href="cars.html" class="btn btn-outline-secondary px-4 py-2">
+                        <a href="menu.html" class="btn btn-outline-secondary px-4 py-2">
                             <i class="bi bi-arrow-left me-1"></i> Continue Shopping
                         </a>
                     </div>
@@ -233,16 +236,16 @@
         <div class="container">
             <div class="row gy-4">
                 <div class="col-lg-4 col-md-6">
-                    <h5><i class="bi bi-car-front-fill text-primary me-2"></i>AutoVerse Motors</h5>
+                    <h5><i class="bi bi-basket2-fill text-primary me-2"></i>Tasty Bites</h5>
                     <p class="small text-muted">
-                        A clean, modern front-end online car shopping platform built for academic evaluation. Pure client-side application.
+                        A clean, modern front-end online food shopping platform built for academic evaluation. Pure client-side application.
                     </p>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <h6>Quick Links</h6>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a href="index.html">Home</a></li>
-                        <li class="mb-2"><a href="cars.html">Browse Cars</a></li>
+                        <li class="mb-2"><a href="menu.html">Browse Menu</a></li>
                         <li class="mb-2"><a href="about.html">About Us</a></li>
                         <li class="mb-2"><a href="contact.html">Contact Us</a></li>
                     </ul>
@@ -258,14 +261,14 @@
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h6>Management</h6>
-                    <p class="small text-muted mb-2">Simulated administrator portal for car CRUD and order tracking:</p>
-                    <a href="admin-login.html" class="btn btn-outline-light btn-sm mb-2">
+                    <p class="small text-muted mb-2">Simulated administrator portal for menu CRUD and order tracking:</p>
+                    <a href="index.html#admin" class="btn btn-outline-light btn-sm mb-2">
                         <i class="bi bi-shield-lock me-1"></i> Admin Portal
                     </a>
                 </div>
             </div>
             <div class="footer-bottom text-center text-muted">
-                <p class="mb-0">&copy; 2024 AutoVerse Motors - Front-End Web Development Assignment.</p>
+                <p class="mb-0">&copy; 2026 Tasty Bites - Front-End Web Development Assignment.</p>
             </div>
         </div>
     </footer>

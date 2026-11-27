@@ -2,59 +2,117 @@
  * admin.js - Admin Dashboard Management Logic
  * 
  * Features:
- * - Admin Authentication Guard
- * - Dashboard Overview Metrics (Total Cars, Orders, Users, Available Cars)
- * - Car CRUD: Add Car, Edit Car, Delete Car with Image Upload & IndexedDB
+ * - Admin Login modal + dashboard view on the SAME page (index.html#admin)
+ * - Dashboard Overview Metrics (Total Foods, Orders, Users, Available Foods)
+ * - Food CRUD: Add Food, Edit Food, Delete Food with Image Upload & IndexedDB
  * - Order Management: View Orders & Change Status
  * - User Management: View registered users list and modal
  * - Admin Profile & Logout
  */
 
 $(document).ready(function() {
+    // The admin dashboard lives inside index.html (same page as the store).
+    // Only run when the admin markup is present.
+    if (!$('#admin-dashboard-wrapper').length) return;
+
     // -------------------------------------------------------------
-    // 1. Admin Login Page Check
+    // 1. Admin Login (Bootstrap modal on the same page)
     // -------------------------------------------------------------
-    if ($('#admin-login-form').length) {
-        // Quick Fill Demo Credentials Helper
-        $('#btn-fill-admin-creds').on('click', function(e) {
-            e.preventDefault();
-            $('#admin-username').val('admin');
-            $('#admin-password').val('admin123');
-            showToast('Admin demo credentials populated!', 'info');
-        });
+    const adminLoginModalEl = document.getElementById('adminLoginModal');
+    const adminLoginModal = adminLoginModalEl ? new bootstrap.Modal(adminLoginModalEl) : null;
 
-        $('#admin-login-form').on('submit', function(e) {
-            e.preventDefault();
-            const username = $('#admin-username').val().trim();
-            const password = $('#admin-password').val().trim();
-            const alertBox = $('#admin-login-alert');
-
-            alertBox.addClass('d-none').text('');
-
-            // University project demo credentials: admin / admin123
-            if (username === 'admin' && password === 'admin123') {
-                StorageManager.setAdminSession('admin');
-                showToast('Welcome, Administrator!', 'success');
-                setTimeout(() => {
-                    window.location.href = 'admin-dashboard.html';
-                }, 700);
-            } else {
-                alertBox.removeClass('d-none').text('Invalid Administrator credentials. Use admin / admin123');
-            }
-        });
-        return;
+    function isAdminLoggedIn() {
+        const session = StorageManager.getAdminSession();
+        return !!(session && session.isLoggedIn);
     }
 
-    // -------------------------------------------------------------
-    // 2. Admin Dashboard Guard
-    // -------------------------------------------------------------
-    if ($('#admin-dashboard-wrapper').length) {
-        let session = StorageManager.getAdminSession();
-        if (!session || !session.isLoggedIn) {
-            // Auto-initialize demo admin session for testing/grading direct access
-            session = StorageManager.setAdminSession('admin');
-        }
+    // Switch between the public store view and the admin dashboard view
+    function showAdminView() {
+        $('#public-store-view').addClass('d-none');
+        $('#admin-dashboard-wrapper').removeClass('d-none');
+        $('body').addClass('admin-mode');
+        document.title = 'Admin Dashboard - Tasty Bites';
+        loadOverviewStats();
+        renderFoodsTable();
+        renderOrdersTable();
+        renderUsersTable();
+        window.scrollTo(0, 0);
+    }
 
+    function showStoreView() {
+        $('#admin-dashboard-wrapper').addClass('d-none');
+        $('#public-store-view').removeClass('d-none');
+        $('body').removeClass('admin-mode');
+        document.title = 'Tasty Bites - Online Food Ordering System';
+    }
+
+    // Decide which view to show based on the URL hash (#admin)
+    function routeByHash() {
+        if (window.location.hash === '#admin') {
+            if (isAdminLoggedIn()) {
+                showAdminView();
+            } else {
+                showStoreView();
+                if (adminLoginModal) adminLoginModal.show();
+            }
+        } else {
+            showStoreView();
+        }
+    }
+
+    // Quick Fill Demo Credentials Helper
+    $('#btn-fill-admin-creds').on('click', function(e) {
+        e.preventDefault();
+        $('#admin-username').val('admin');
+        $('#admin-password').val('admin123');
+    });
+
+    $('#admin-login-form').on('submit', function(e) {
+        e.preventDefault();
+        const username = $('#admin-username').val().trim();
+        const password = $('#admin-password').val().trim();
+        const alertBox = $('#admin-login-alert');
+
+        alertBox.addClass('d-none').text('');
+
+        // University project demo credentials: admin / admin123
+        if (username === 'admin' && password === 'admin123') {
+            StorageManager.setAdminSession('admin');
+            if (adminLoginModal) adminLoginModal.hide();
+            this.reset();
+            showToast('Welcome, Administrator!', 'success');
+            if (window.location.hash !== '#admin') {
+                window.location.hash = 'admin'; // triggers hashchange -> showAdminView()
+            } else {
+                showAdminView();
+            }
+        } else {
+            alertBox.removeClass('d-none').text('Invalid Administrator credentials. Use admin / admin123');
+        }
+    });
+
+    // Closing the login modal without signing in returns to the store
+    if (adminLoginModalEl) {
+        adminLoginModalEl.addEventListener('hidden.bs.modal', function() {
+            if (window.location.hash === '#admin' && !isAdminLoggedIn()) {
+                history.replaceState(null, '', 'index.html');
+            }
+        });
+    }
+
+    // "Back to Store" button inside the dashboard
+    $('#btn-admin-back-store').on('click', function(e) {
+        e.preventDefault();
+        history.pushState(null, '', 'index.html');
+        showStoreView();
+    });
+
+    $(window).on('hashchange', routeByHash);
+
+    // -------------------------------------------------------------
+    // 2. Admin Dashboard
+    // -------------------------------------------------------------
+    {
         // Sidebar Navigation Tab Switching
         $('.admin-nav-link').on('click', function(e) {
             e.preventDefault();
@@ -73,7 +131,7 @@ $(document).ready(function() {
 
             // Refresh corresponding views
             if (targetSection === 'overview') loadOverviewStats();
-            if (targetSection === 'cars') renderCarsTable();
+            if (targetSection === 'foods') renderFoodsTable();
             if (targetSection === 'orders') renderOrdersTable();
             if (targetSection === 'users') renderUsersTable();
         });
@@ -88,32 +146,31 @@ $(document).ready(function() {
             e.preventDefault();
             if (confirm('Log out from Administrator Dashboard?')) {
                 StorageManager.logoutAdmin();
-                window.location.href = 'admin-login.html';
+                history.pushState(null, '', 'index.html');
+                showStoreView();
+                showToast('Administrator logged out.', 'info');
             }
         });
 
-        // Initialize All Sections
-        loadOverviewStats();
-        renderCarsTable();
-        renderOrdersTable();
-        renderUsersTable();
-        initCarFormHandlers();
+        // Initialize form/action handlers once, then show the right view
+        initFoodFormHandlers();
         initOrderActionHandlers();
+        routeByHash();
     }
 
     // -------------------------------------------------------------
     // 3. Overview Statistics
     // -------------------------------------------------------------
     function loadOverviewStats() {
-        const cars = StorageManager.getCars();
+        const foods = StorageManager.getFoods();
         const orders = StorageManager.getOrders();
         const users = StorageManager.getUsers();
-        const availableCars = cars.filter(c => c.isAvailable !== false).length;
+        const availableFoods = foods.filter(c => c.isAvailable !== false).length;
 
-        $('#stat-total-cars').text(cars.length);
+        $('#stat-total-foods').text(foods.length);
         $('#stat-total-orders').text(orders.length);
         $('#stat-total-users').text(users.length);
-        $('#stat-available-cars').text(availableCars);
+        $('#stat-available-foods').text(availableFoods);
 
         // Recent Orders Table in Overview
         const recentTbody = $('#overview-recent-orders-tbody');
@@ -138,39 +195,39 @@ $(document).ready(function() {
     }
 
     // -------------------------------------------------------------
-    // 4. Manage Cars (CRUD Operations)
+    // 4. Manage Foods (CRUD Operations)
     // -------------------------------------------------------------
-    let carImageUploadBase64 = '';
+    let foodImageUploadBase64 = '';
 
-    function renderCarsTable() {
-        const cars = StorageManager.getCars();
-        const tbody = $('#admin-cars-tbody');
+    function renderFoodsTable() {
+        const foods = StorageManager.getFoods();
+        const tbody = $('#admin-foods-tbody');
         tbody.empty();
 
-        if (cars.length === 0) {
-            tbody.append('<tr><td colspan="7" class="text-center py-4 text-muted">No cars in catalog. Click "Add New Car" above.</td></tr>');
+        if (foods.length === 0) {
+            tbody.append('<tr><td colspan="7" class="text-center py-4 text-muted">No foods in catalog. Click "Add New Food" above.</td></tr>');
             return;
         }
 
-        cars.forEach(car => {
+        foods.forEach(food => {
             const row = `
                 <tr>
                     <td>
-                        <img src="${car.image}" class="admin-car-thumb" alt="${car.name}"
-                             onerror="this.onerror=null; this.src=CarShopDB.getFallbackImage('${car.name.replace(/'/g, "\\'")}', '${car.brand}');">
+                        <img src="${food.image}" class="admin-food-thumb" alt="${food.name}"
+                             onerror="this.onerror=null; this.src=FoodShopDB.getFallbackImage('${food.name.replace(/'/g, "\\'")}', '${food.category}');">
                     </td>
-                    <td class="fw-semibold">${car.name}</td>
-                    <td><span class="badge bg-secondary">${car.brand}</span></td>
-                    <td class="fw-bold text-primary">${formatCurrency(car.price)}</td>
-                    <td>${car.year}</td>
+                    <td class="fw-semibold">${food.name}</td>
+                    <td><span class="badge bg-secondary">${food.category}</span></td>
+                    <td class="fw-bold text-primary">${formatCurrency(food.price)}</td>
+                    <td>${food.calories} kcal</td>
                     <td>
-                        ${car.isAvailable ? '<span class="badge bg-success">Available</span>' : '<span class="badge bg-danger">Sold</span>'}
+                        ${food.isAvailable ? '<span class="badge bg-success">Available</span>' : '<span class="badge bg-danger">Sold</span>'}
                     </td>
                     <td>
-                        <button class="btn btn-outline-primary btn-sm btn-edit-car me-1" data-car-id="${car.id}" title="Edit Car">
+                        <button class="btn btn-outline-primary btn-sm btn-edit-food me-1" data-food-id="${food.id}" title="Edit Food">
                             <i class="bi bi-pencil"></i>
                         </button>
-                        <button class="btn btn-outline-danger btn-sm btn-delete-car" data-car-id="${car.id}" data-car-name="${car.name}" title="Delete Car">
+                        <button class="btn btn-outline-danger btn-sm btn-delete-food" data-food-id="${food.id}" data-food-name="${food.name}" title="Delete Food">
                             <i class="bi bi-trash"></i>
                         </button>
                     </td>
@@ -180,150 +237,150 @@ $(document).ready(function() {
         });
     }
 
-    function initCarFormHandlers() {
+    function initFoodFormHandlers() {
         // Image Upload Preview in Modal
-        $('#car-image-input').on('change', function(e) {
+        $('#food-image-input').on('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = function(event) {
-                carImageUploadBase64 = event.target.result;
-                $('#car-modal-img-preview').attr('src', carImageUploadBase64).show();
+                foodImageUploadBase64 = event.target.result;
+                $('#food-modal-img-preview').attr('src', foodImageUploadBase64).show();
             };
             reader.readAsDataURL(file);
         });
 
-        // Open "Add Car" Modal
-        $('#btn-open-add-car-modal').on('click', function() {
-            $('#carModalLabel').text('Add New Automobile');
-            $('#car-form')[0].reset();
-            $('#car-id-hidden').val('');
-            $('#car-modal-img-preview').attr('src', '').hide();
-            carImageUploadBase64 = '';
-            $('#carModal').modal('show');
+        // Open "Add Food" Modal
+        $('#btn-open-add-food-modal').on('click', function() {
+            $('#foodModalLabel').text('Add New Menu Item');
+            $('#food-form')[0].reset();
+            $('#food-id-hidden').val('');
+            $('#food-modal-img-preview').attr('src', '').hide();
+            foodImageUploadBase64 = '';
+            $('#foodModal').modal('show');
         });
 
-        // Open "Edit Car" Modal
-        $(document).on('click', '.btn-edit-car', function() {
-            const carId = $(this).data('car-id');
-            const car = StorageManager.getCarById(carId);
-            if (!car) return;
+        // Open "Edit Food" Modal
+        $(document).on('click', '.btn-edit-food', function() {
+            const foodId = $(this).data('food-id');
+            const food = StorageManager.getFoodById(foodId);
+            if (!food) return;
 
-            $('#carModalLabel').text('Edit Automobile Details');
-            $('#car-id-hidden').val(car.id);
-            $('#car-name-input').val(car.name);
-            $('#car-brand-input').val(car.brand);
-            $('#car-price-input').val(car.price);
-            $('#car-year-input').val(car.year);
-            $('#car-engine-input').val(car.engine);
-            $('#car-trans-input').val(car.transmission);
-            $('#car-fuel-input').val(car.fuelType);
-            $('#car-mileage-input').val(car.mileage);
-            $('#car-color-input').val(car.color);
-            $('#car-status-input').val(car.isAvailable ? 'true' : 'false');
-            $('#car-desc-input').val(car.description);
+            $('#foodModalLabel').text('Edit Menu Item');
+            $('#food-id-hidden').val(food.id);
+            $('#food-name-input').val(food.name);
+            $('#food-category-input').val(food.category);
+            $('#food-price-input').val(food.price);
+            $('#food-calories-input').val(food.calories);
+            $('#food-ingredients-input').val(food.ingredients);
+            $('#food-portion-input').val(food.portion);
+            $('#food-diet-input').val(food.dietType);
+            $('#food-prepTime-input').val(food.prepTime);
+            $('#food-spice-input').val(food.spiceLevel);
+            $('#food-status-input').val(food.isAvailable ? 'true' : 'false');
+            $('#food-desc-input').val(food.description);
 
             // Preview current image
-            $('#car-modal-img-preview').attr('src', car.image).show();
-            carImageUploadBase64 = '';
+            $('#food-modal-img-preview').attr('src', food.image).show();
+            foodImageUploadBase64 = '';
 
-            $('#carModal').modal('show');
+            $('#foodModal').modal('show');
         });
 
-        // Save Car (Add or Update)
-        $('#car-form').on('submit', async function(e) {
+        // Save Food (Add or Update)
+        $('#food-form').on('submit', async function(e) {
             e.preventDefault();
 
-            const carId = $('#car-id-hidden').val();
-            const name = $('#car-name-input').val().trim();
-            const brand = $('#car-brand-input').val().trim();
-            const price = parseFloat($('#car-price-input').val()) || 0;
-            const year = parseInt($('#car-year-input').val(), 10) || new Date().getFullYear();
-            const engine = $('#car-engine-input').val().trim();
-            const transmission = $('#car-trans-input').val().trim();
-            const fuelType = $('#car-fuel-input').val();
-            const mileage = $('#car-mileage-input').val().trim();
-            const color = $('#car-color-input').val().trim();
-            const isAvailable = $('#car-status-input').val() === 'true';
-            const description = $('#car-desc-input').val().trim();
+            const foodId = $('#food-id-hidden').val();
+            const name = $('#food-name-input').val().trim();
+            const category = $('#food-category-input').val().trim();
+            const price = parseFloat($('#food-price-input').val()) || 0;
+            const calories = parseInt($('#food-calories-input').val(), 10) || 0;
+            const ingredients = $('#food-ingredients-input').val().trim();
+            const portion = $('#food-portion-input').val().trim();
+            const dietType = $('#food-diet-input').val();
+            const prepTime = $('#food-prepTime-input').val().trim();
+            const spiceLevel = $('#food-spice-input').val().trim();
+            const isAvailable = $('#food-status-input').val() === 'true';
+            const description = $('#food-desc-input').val().trim();
 
-            if (!name || !brand || !price) {
-                alert('Please provide Car Name, Brand, and Price.');
+            if (!name || !category || !price) {
+                alert('Please provide Food Name, Category, and Price.');
                 return;
             }
 
             // Process image: if newly uploaded, save to IndexedDB
             let finalImage = '';
-            if (carImageUploadBase64) {
+            if (foodImageUploadBase64) {
                 try {
-                    finalImage = await CarShopDB.saveImage(carImageUploadBase64);
+                    finalImage = await FoodShopDB.saveImage(foodImageUploadBase64);
                 } catch (err) {
-                    finalImage = carImageUploadBase64;
+                    finalImage = foodImageUploadBase64;
                 }
             }
 
-            if (carId) {
-                // UPDATE existing car
-                const existingCar = StorageManager.getCarById(carId);
+            if (foodId) {
+                // UPDATE existing food
+                const existingFood = StorageManager.getFoodById(foodId);
                 const updatedFields = {
                     name,
-                    brand,
+                    category,
                     price,
-                    year,
-                    engine,
-                    transmission,
-                    fuelType,
-                    mileage,
-                    color,
+                    calories,
+                    ingredients,
+                    portion,
+                    dietType,
+                    prepTime,
+                    spiceLevel,
                     isAvailable,
                     description,
-                    image: finalImage || (existingCar ? existingCar.image : CarShopDB.getFallbackImage(name, brand))
+                    image: finalImage || (existingFood ? existingFood.image : FoodShopDB.getFallbackImage(name, category))
                 };
-                StorageManager.updateCar(carId, updatedFields);
-                showToast(`Updated car: <strong>${name}</strong>`, 'success');
+                StorageManager.updateFood(foodId, updatedFields);
+                showToast(`Updated food: <strong>${name}</strong>`, 'success');
             } else {
-                // ADD new car
-                const newCarData = {
+                // ADD new food
+                const newFoodData = {
                     name,
-                    brand,
+                    category,
                     price,
-                    year,
-                    engine,
-                    transmission,
-                    fuelType,
-                    mileage,
-                    color,
+                    calories,
+                    ingredients,
+                    portion,
+                    dietType,
+                    prepTime,
+                    spiceLevel,
                     isAvailable,
                     description,
-                    image: finalImage || CarShopDB.getFallbackImage(name, brand)
+                    image: finalImage || FoodShopDB.getFallbackImage(name, category)
                 };
-                StorageManager.addCar(newCarData);
-                showToast(`Added new car: <strong>${name}</strong>`, 'success');
+                StorageManager.addFood(newFoodData);
+                showToast(`Added new food: <strong>${name}</strong>`, 'success');
             }
 
-            $('#carModal').modal('hide');
-            renderCarsTable();
+            $('#foodModal').modal('hide');
+            renderFoodsTable();
             loadOverviewStats();
         });
 
-        // Delete Car
-        $(document).on('click', '.btn-delete-car', function() {
-            const carId = $(this).data('car-id');
-            const carName = $(this).data('car-name');
+        // Delete Food
+        $(document).on('click', '.btn-delete-food', function() {
+            const foodId = $(this).data('food-id');
+            const foodName = $(this).data('food-name');
 
-            $('#delete-target-car-id').val(carId);
-            $('#delete-car-name-span').text(carName);
-            $('#deleteCarConfirmModal').modal('show');
+            $('#delete-target-food-id').val(foodId);
+            $('#delete-food-name-span').text(foodName);
+            $('#deleteFoodConfirmModal').modal('show');
         });
 
-        $('#btn-confirm-car-delete').on('click', function() {
-            const carId = $('#delete-target-car-id').val();
-            if (carId) {
-                StorageManager.deleteCar(carId);
-                $('#deleteCarConfirmModal').modal('hide');
-                showToast('Automobile deleted from catalog.', 'info');
-                renderCarsTable();
+        $('#btn-confirm-food-delete').on('click', function() {
+            const foodId = $('#delete-target-food-id').val();
+            if (foodId) {
+                StorageManager.deleteFood(foodId);
+                $('#deleteFoodConfirmModal').modal('hide');
+                showToast('Menu item deleted.', 'info');
+                renderFoodsTable();
                 loadOverviewStats();
             }
         });
